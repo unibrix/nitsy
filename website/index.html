@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- theme-color = --paper of the theme file, light and dark. Update both when the theme changes. -->
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="themes/default.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <title>Nitsy: External monitor brightness for Apple Silicon Macs</title>
+    <meta name="description" content="Free, open-source Mac app: the brightness keys and a menu bar slider change your external monitor's real backlight over DDC/CI. Apple Silicon, macOS 13+.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <!-- Applies the stored theme before first paint so there is no flash. Key must match THEME_KEY in site.js. -->
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('nitsy_theme')||'system'}catch(e){document.documentElement.dataset.theme='system'}</script>
+    <link rel="canonical" href="https://nitsy.app/">
+    <link rel="alternate" type="text/markdown" href="https://nitsy.app/index.html.md" title="Markdown version for AI agents">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nitsy: Brightness keys for your external monitor">
+    <meta property="og:description" content="Free, open-source Mac app that changes an external monitor's real backlight from the brightness keys or a menu bar slider, over DDC/CI.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nitsy.app/">
+    <meta property="og:image" content="https://nitsy.app/images/og-image.png?v=3">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Nitsy: brightness keys for your external monitor. Its menu shows a brightness slider for each of two monitors.">
+    <meta property="og:site_name" content="Nitsy">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nitsy: Brightness keys for your external monitor">
+    <meta name="twitter:description" content="Free, open-source Mac app that changes an external monitor's real backlight from the brightness keys or a menu bar slider, over DDC/CI.">
+    <meta name="twitter:image" content="https://nitsy.app/images/og-image.png?v=3">
+
+    <!-- Favicon (platform formats on purpose; everything else on the site is WebP) -->
+    <link rel="icon" type="image/png" href="images/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+
+    <!-- JSON-LD: exactly one block per page, one @graph. #organization and #website are
+         defined on every page; #app is defined here only and may be referenced from other
+         pages. FAQ questions must equal the visible <summary> text word for word
+         (scripts/check_seo.py enforces all of this). -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://nitsy.app/#organization",
+                "name": "Nitsy",
+                "url": "https://nitsy.app",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://nitsy.app/images/logo.png",
+                    "width": 512,
+                    "height": 512
+                },
+                "sameAs": [
+                    "https://github.com/unibrix/nitsy"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://nitsy.app/#website",
+                "url": "https://nitsy.app",
+                "name": "Nitsy",
+                "description": "Free, open-source brightness control for external monitors on Apple Silicon Macs.",
+                "inLanguage": "en",
+                "publisher": {
+                    "@id": "https://nitsy.app/#organization"
+                }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://nitsy.app/#app",
+                "name": "Nitsy",
+                "description": "A free, open-source menu bar app for Apple Silicon Macs. The keyboard's brightness keys and a menu bar slider change an external monitor's real backlight over DDC/CI, with macOS's own brightness popup, and Nitsy restores each monitor's level after sleep, unlock and reconnects.",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "macOS 13 Ventura or later",
+                "processorRequirements": "Apple Silicon (M1 or later)",
+                "softwareVersion": "0.1.0",
+                "inLanguage": [
+                    "en",
+                    "uk",
+                    "pl",
+                    "fr",
+                    "es",
+                    "de",
+                    "ja",
+                    "zh-Hans"
+                ],
+                "isAccessibleForFree": true,
+                "license": "https://opensource.org/licenses/MIT",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://github.com/unibrix/nitsy/releases/latest",
+                    "seller": {
+                        "@id": "https://nitsy.app/#organization"
+                    }
+                },
+                "installUrl": "https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg",
+                "downloadUrl": "https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg",
+                "featureList": [
+                    "The Mac's brightness keys control external monitors over DDC/CI",
+                    "A brightness slider for each monitor in the menu bar",
+                    "macOS's own brightness popup: the macOS 27 banner or the Classic bezel",
+                    "Option+Shift for quarter steps, as on the built-in screen",
+                    "Unified or separate brightness for several monitors",
+                    "Restores each monitor's brightness after sleep, unlock and reconnects",
+                    "Optional automatic brightness following the built-in display or the time of day",
+                    "Safe mode",
+                    "Automatic updates",
+                    "No account and no analytics"
+                ],
+                "screenshot": [
+                    {
+                        "@type": "ImageObject",
+                        "url": "https://nitsy.app/images/menu-light.webp",
+                        "width": 640,
+                        "height": 510,
+                        "caption": "Nitsy's menu with a brightness slider for each of two monitors"
+                    },
+                    {
+                        "@type": "ImageObject",
+                        "url": "https://nitsy.app/images/popup-banner.webp",
+                        "width": 730,
+                        "height": 208,
+                        "caption": "The macOS 27 brightness banner, shown for an external monitor"
+                    },
+                    {
+                        "@type": "ImageObject",
+                        "url": "https://nitsy.app/images/popup-classic.webp",
+                        "width": 512,
+                        "height": 512,
+                        "caption": "The Classic brightness popup after Option+Shift quarter steps"
+                    },
+                    {
+                        "@type": "ImageObject",
+                        "url": "https://nitsy.app/images/how-auto-light.webp",
+                        "width": 640,
+                        "height": 514,
+                        "caption": "Two monitors with automatic brightness on"
+                    },
+                    {
+                        "@type": "ImageObject",
+                        "url": "https://nitsy.app/images/how-settings-light.webp",
+                        "width": 1040,
+                        "height": 1214,
+                        "caption": "Nitsy's General settings"
+                    }
+                ],
+                "sameAs": [
+                    "https://github.com/unibrix/nitsy"
+                ],
+                "creator": {
+                    "@id": "https://nitsy.app/#organization"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://nitsy.app/#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Does Nitsy work with my monitor?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Most likely, if it is a third-party monitor with DDC/CI turned on in its own on-screen menu, which most have on by default. It works over USB-C, Thunderbolt, DisplayPort and HDMI, but some docks, KVM switches and HDMI adapters do not pass DDC/CI through. If Nitsy's menu says no external display with DDC was found, try another port or cable."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which Macs does Nitsy run on?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Apple Silicon Macs (M1 and later) with macOS 13 Ventura or later. Intel Macs are not supported. The built-in screen and Apple displays stay with macOS, which already controls them."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Why does Nitsy need the Accessibility permission?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "macOS lets an app see the brightness keys only with the Accessibility permission. Nitsy listens to the brightness and media keys, never to what you type, and the menu bar sliders work without the permission."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I change the brightness in smaller steps?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Hold Option and Shift while pressing a brightness key to move a quarter step, as on the Mac's built-in screen. For smaller steps all the time, set Step size to Fine in Settings: 32 steps instead of 16."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What if a monitor ends up too dark?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Hold Shift while Nitsy starts: safe mode skips every automatic brightness change for that session. Unplugging and replugging the monitor also resets it, and Nitsy never restores a level below the floor set for each monitor in Settings."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can Nitsy run alongside BetterDisplay, MonitorControl or Lunar?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. While one of them runs, Nitsy leaves the brightness keys and automatic restores to it, so the two do not fight over the monitor. One click in Nitsy's menu takes them back."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Why is Nitsy not on the Mac App Store?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "macOS has no public interface for talking to monitors over DDC/CI, so Nitsy uses private ones, like every app of its kind, and the Mac App Store does not allow that. Nitsy is signed and notarized by Apple instead."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What does Nitsy cost?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nothing. Nitsy is free and open source under the MIT license, with no ads, no subscription and no in-app purchases."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does Nitsy collect any data?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. Nitsy has no account and no analytics, and its settings stay on your Mac. The only network traffic is the update check, if you allow it: Nitsy reads nitsy.app/appcast.xml about once a day and downloads an update from GitHub when you install one."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How does Nitsy update?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nitsy updates itself. On its second launch it asks whether to check for updates automatically, and Check Now in Settings › Advanced checks at once. Updates are signed, and Nitsy installs them in place and restarts."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I uninstall Nitsy?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Quit Nitsy from its menu and move it from Applications to the Trash. Its settings are in ~/Library/Application Support/Nitsy. If you installed it with Homebrew, brew uninstall --zap --cask nitsy removes the app and its settings."
+                        }
+                    }
+                ]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://nitsy.app/#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://nitsy.app/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome:header (identical on every page; edit here, then run python3 scripts/sync_chrome.py) -->
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="brand" href="/"><img src="/images/favicon.png?v=2" width="64" height="64" alt="">Nitsy</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/#features">Features</a>
+            <a href="/#how">How it works</a>
+            <a href="/#install">Install</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://github.com/unibrix/nitsy">GitHub</a>
+            <a class="nav-cta" href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg">Download</a>
+        </nav>
+        <div class="theme-toggle">
+        <fieldset class="theme-toggle-group">
+            <legend class="visually-hidden">Theme</legend>
+            <label class="theme-option">
+                <input type="radio" name="theme" data-theme-value="light">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span class="visually-hidden">Light theme</span>
+            </label>
+            <label class="theme-option">
+                <input type="radio" name="theme" data-theme-value="dark">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span class="visually-hidden">Dark theme</span>
+            </label>
+            <label class="theme-option">
+                <input type="radio" name="theme" data-theme-value="system">
+                <svg aria-hidden="true" class="icon-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <svg aria-hidden="true" class="icon-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                <span class="visually-hidden">System theme</span>
+            </label>
+        </fieldset>
+    </div>
+    </div>
+</header>
+<!-- /chrome:header -->
+
+
+<main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <h1 id="hero-title">Brightness keys for your external monitor</h1>
+                <p class="lead">Nitsy is a free, open-source menu bar app for Apple Silicon Macs. The keyboard's brightness keys and a menu bar slider change your monitor's real backlight over DDC/CI, with macOS's own brightness popup, and Nitsy puts the level back after sleep and reconnects.</p>
+                <div class="hero-actions">
+                    <a href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg" class="button">Download for Mac</a>
+                    <a class="text-link" href="#install">Install with Homebrew</a>
+                </div>
+                <ul class="hero-facts" aria-label="At a glance">
+                    <li>Free and open source</li>
+                    <li>Signed and notarized by Apple</li>
+                    <li>Apple Silicon, macOS 13 or later</li>
+                    <li>No account, no tracking</li>
+                </ul>
+            </div>
+            <div class="hero-visual">
+                <div class="stage">
+                    <img class="only-light" src="images/menu-light.webp?v=2" width="640" height="510" alt="Nitsy's menu: brightness sliders for a DELL U2723QE at 55% and an LG 27UP850 at 40%, set to Separate" fetchpriority="high">
+                    <img class="only-dark" src="images/menu-dark.webp?v=2" width="640" height="510" alt="Nitsy's menu: brightness sliders for a DELL U2723QE at 55% and an LG 27UP850 at 40%, set to Separate">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>What it does</h2>
+                <p>macOS dims the built-in screen and Apple's own displays, and leaves every other monitor at whatever its buttons were last set to. Nitsy fills that gap, and was built for a MacBook running closed in a dock.</p>
+            </div>
+            <dl class="methods">
+                <div><dt>Brightness keys for the monitor</dt><dd>The keys change the monitor's own backlight, not a dimming layer over the picture, and show macOS's brightness popup.</dd></div>
+                <div><dt>A slider in the menu bar</dt><dd>One slider per monitor, for when the keyboard is out of reach or you want an exact level.</dd></div>
+                <div><dt>Several monitors</dt><dd>Unified moves them all together. Separate gives each its own slider, and the keys adjust the display under the pointer.</dd></div>
+                <div><dt>Brightness that stays put</dt><dd>Nitsy remembers each monitor's level and puts it back after sleep, unlock and dock reconnects, never below a floor you set.</dd></div>
+                <div><dt>Automatic brightness, if you want it</dt><dd>Monitors follow the built-in or an Apple display, which macOS adjusts to the room. With the lid closed they follow the time of day, from sunrise and sunset for your time zone, without location access. Your own changes teach each monitor how bright you like it.</dd></div>
+                <div><dt>Leaves macOS alone</dt><dd>The built-in screen and Apple displays stay with macOS: keys pressed over them pass straight through.</dd></div>
+                <div><dt>Safe mode</dt><dd>Hold Shift while Nitsy starts to skip every automatic brightness change for that session.</dd></div>
+                <div><dt>Keeps itself up to date</dt><dd>Signed and notarized by Apple, and installs its own updates in place when you allow it.</dd></div>
+                <div><dt>Private</dt><dd>No account and no analytics. The only network traffic is the update check, if you allow it.</dd></div>
+                <div><dt>Eight languages</dt><dd>English, Ukrainian, Polish, French, Spanish, German, Japanese and Simplified Chinese, following your Mac's language.</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="keys">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Keys that work like the Mac's</h2>
+                <p>On the monitor, the brightness keys behave as they do on the built-in screen, down to the popup macOS draws.</p>
+            </div>
+            <div class="popups">
+                <figure>
+                    <div class="shot">
+                        <img class="popup-banner" src="images/popup-banner.webp?v=1" width="730" height="208" alt="The macOS brightness banner: a glass bar with a sun icon and ten of sixteen segments lit" loading="lazy">
+                    </div>
+                    <figcaption><h3>The macOS banner</h3><p>On macOS 27, the banner drops from the menu bar, the same one macOS shows for the built-in screen. Drag its slider to set a level.</p></figcaption>
+                </figure>
+                <figure>
+                    <div class="shot">
+                        <img class="popup-classic" src="images/popup-classic.webp?v=1" width="512" height="512" alt="The Classic brightness popup: a square bezel with a sun and nine and a half of sixteen chiclets lit" loading="lazy">
+                    </div>
+                    <figcaption><h3>Classic</h3><p>The square popup the Mac has shown for years. Where macOS has no banner, Nitsy shows this one, and on macOS 27 you can choose it in Settings.</p></figcaption>
+                </figure>
+            </div>
+            <dl class="methods keys">
+                <div><dt>Option+Shift for quarter steps</dt><dd>Hold Option and Shift while pressing a brightness key to move a quarter step, as on the built-in screen. The Classic popup above shows nine and a half chiclets after two of them.</dd></div>
+                <div><dt>Choose the step size</dt><dd>Normal moves in 16 steps, like the Mac's own keys. Fine moves in 32, for every press.</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>How it works</h2>
+                <p>Three steps, about a minute.</p>
+            </div>
+            <div class="trio">
+                <figure>
+                    <div class="shot">
+                        <img class="only-light" src="images/how-allow-light.webp?v=2" width="640" height="502" alt="Nitsy's menu asking for the Accessibility permission, with an Allow link above the monitor's slider" loading="lazy">
+                        <img class="only-dark" src="images/how-allow-dark.webp?v=2" width="640" height="502" alt="Nitsy's menu asking for the Accessibility permission, with an Allow link above the monitor's slider" loading="lazy">
+                    </div>
+                    <figcaption><h3>Allow the keys once</h3><p>Open Nitsy and it sits in the menu bar. The brightness keys need the Accessibility permission, and the menu takes you there. The sliders work without it.</p></figcaption>
+                </figure>
+                <figure>
+                    <div class="shot">
+                        <img class="only-light" src="images/how-auto-light.webp?v=2" width="640" height="514" alt="Nitsy's menu with two monitors, each marked Auto" loading="lazy">
+                        <img class="only-dark" src="images/how-auto-dark.webp?v=2" width="640" height="514" alt="Nitsy's menu with two monitors, each marked Auto" loading="lazy">
+                    </div>
+                    <figcaption><h3>Press a key, or drag</h3><p>The monitor's backlight follows, with macOS's brightness popup. With automatic brightness on, each monitor shows Auto and follows the room or the time of day.</p></figcaption>
+                </figure>
+                <figure>
+                    <div class="shot">
+                        <img class="only-light" src="images/how-settings-light.webp?v=2" width="1040" height="1214" alt="Nitsy's General settings: launch at login, brightness keys, several displays, and automatic brightness following the time of day" loading="lazy">
+                        <img class="only-dark" src="images/how-settings-dark.webp?v=2" width="1040" height="1214" alt="Nitsy's General settings: launch at login, brightness keys, several displays, and automatic brightness following the time of day" loading="lazy">
+                    </div>
+                    <figcaption><h3>Set it up once</h3><p>Settings chooses how several monitors behave, which popup you see, how big a step each key press takes, and whether brightness comes back after sleep.</p></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="install">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Install</h2>
+                <p>Free, either way. Both install the same app, signed and notarized by Apple, and Nitsy keeps itself up to date.</p>
+            </div>
+            <div class="price-grid">
+                <div class="price">
+                    <h3>Download</h3>
+                    <p>Open Nitsy.dmg and drag Nitsy to Applications. Every release is also on <a href="https://github.com/unibrix/nitsy/releases">GitHub</a>.</p>
+                    <a href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg" class="button">Download for Mac</a>
+                </div>
+                <div class="price">
+                    <h3>Homebrew</h3>
+                    <p>One line in Terminal:</p>
+                    <code class="cmd">brew install --cask unibrix/nitsy/nitsy</code>
+                </div>
+            </div>
+            <ul class="needs" aria-label="What you need">
+                <li>An Apple Silicon Mac (M1 or later) with macOS 13 Ventura or later.</li>
+                <li>A monitor with DDC/CI turned on in its own menu. Most have it on.</li>
+                <li>For the brightness keys, the Accessibility permission. Nitsy asks for it.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section accuracy" id="accuracy">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Stated plainly</h2>
+            </div>
+            <p>Nitsy changes one thing on your monitor: its brightness, through DDC/CI, the standard way a computer adjusts a monitor's settings, so the monitor's own menu shows the same value. It does not change contrast, volume or the input, and it cannot go below the monitor's minimum brightness.</p>
+            <p>It needs an Apple Silicon Mac and a monitor that answers DDC/CI. Most do, but some docks, KVM switches and HDMI adapters do not pass it through, and then another port or cable usually helps. Intel Macs are not supported.</p>
+            <p>macOS has no public interface for any of this, so Nitsy uses private ones, like every app of its kind, which is also why it is not on the Mac App Store. A macOS update can change them. Nitsy checks for each one when it starts and falls back instead of crashing.</p>
+        </div>
+    </section>
+
+    <section class="section" id="glance">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Nitsy at a glance</h2>
+            </div>
+            <dl class="glance">
+                <dt>What it is</dt>
+                <dd>A free, open-source menu bar app that controls the brightness of external monitors on Apple Silicon Macs over DDC/CI.</dd>
+                <dt>Who it is for</dt>
+                <dd>Anyone with a third-party monitor on an Apple Silicon Mac, especially a MacBook running closed in a dock.</dd>
+                <dt>Works with</dt>
+                <dd>Monitors with DDC/CI over USB-C, Thunderbolt, DisplayPort or HDMI. Not the built-in screen or Apple displays, which macOS controls.</dd>
+                <dt>Brightness keys</dt>
+                <dd>The Mac's brightness keys, with macOS's own popup. Option+Shift moves a quarter step; Fine step size halves every step.</dd>
+                <dt>Requirements</dt>
+                <dd>An Apple Silicon Mac with macOS 13 Ventura or later. The brightness keys need the Accessibility permission.</dd>
+                <dt>Where to get it</dt>
+                <dd>A signed, notarized download from <a href="https://github.com/unibrix/nitsy/releases/latest">GitHub</a>, or Homebrew: <code>brew install --cask unibrix/nitsy/nitsy</code>.</dd>
+                <dt>Price</dt>
+                <dd>Free. No ads, no subscription, no in-app purchases.</dd>
+                <dt>Source code</dt>
+                <dd>On <a href="https://github.com/unibrix/nitsy">GitHub</a>, under the MIT license.</dd>
+                <dt>Account and data</dt>
+                <dd>No account and no analytics. Settings stay on your Mac; the only network traffic is the update check, if you allow it.</dd>
+                <dt>Languages</dt>
+                <dd>English, Ukrainian, Polish, French, Spanish, German, Japanese, Simplified Chinese.</dd>
+            </dl>
+        </div>
+    </section>
+
+    <!-- FAQ: <details> items whose <summary> text is IDENTICAL to the FAQPage schema questions. -->
+    <section class="section" id="faq">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Frequently asked questions</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Does Nitsy work with my monitor?</summary>
+                    <p>Most likely, if it is a third-party monitor with DDC/CI turned on in its own on-screen menu, which most have on by default. It works over USB-C, Thunderbolt, DisplayPort and HDMI, but some docks, KVM switches and HDMI adapters do not pass DDC/CI through. If Nitsy's menu says no external display with DDC was found, try another port or cable. Still nothing? <a href="https://github.com/unibrix/nitsy/issues/new/choose">Tell us about the monitor</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which Macs does Nitsy run on?</summary>
+                    <p>Apple Silicon Macs (M1 and later) with macOS 13 Ventura or later. Intel Macs are not supported. The built-in screen and Apple displays stay with macOS, which already controls them.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does Nitsy need the Accessibility permission?</summary>
+                    <p>macOS lets an app see the brightness keys only with the Accessibility permission. Nitsy listens to the brightness and media keys, never to what you type, and the menu bar sliders work without the permission.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I change the brightness in smaller steps?</summary>
+                    <p>Yes. Hold Option and Shift while pressing a brightness key to move a quarter step, as on the Mac's built-in screen. For smaller steps all the time, set Step size to Fine in Settings: 32 steps instead of 16.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What if a monitor ends up too dark?</summary>
+                    <p>Hold Shift while Nitsy starts: safe mode skips every automatic brightness change for that session. Unplugging and replugging the monitor also resets it, and Nitsy never restores a level below the floor set for each monitor in Settings.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can Nitsy run alongside BetterDisplay, MonitorControl or Lunar?</summary>
+                    <p>Yes. While one of them runs, Nitsy leaves the brightness keys and automatic restores to it, so the two do not fight over the monitor. One click in Nitsy's menu takes them back.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is Nitsy not on the Mac App Store?</summary>
+                    <p>macOS has no public interface for talking to monitors over DDC/CI, so Nitsy uses private ones, like every app of its kind, and the Mac App Store does not allow that. Nitsy is signed and notarized by Apple instead.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What does Nitsy cost?</summary>
+                    <p>Nothing. Nitsy is free and open source under the MIT license, with no ads, no subscription and no in-app purchases.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does Nitsy collect any data?</summary>
+                    <p>No. Nitsy has no account and no analytics, and its settings stay on your Mac. The only network traffic is the update check, if you allow it: Nitsy reads <a href="https://nitsy.app/appcast.xml">nitsy.app/appcast.xml</a> about once a day and downloads an update from GitHub when you install one. The <a href="privacy.html">privacy policy</a> has the details.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does Nitsy update?</summary>
+                    <p>Nitsy updates itself. On its second launch it asks whether to check for updates automatically, and Check Now in Settings › Advanced checks at once. Updates are signed, and Nitsy installs them in place and restarts.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I uninstall Nitsy?</summary>
+                    <p>Quit Nitsy from its menu and move it from Applications to the Trash. Its settings are in <code>~/Library/Application Support/Nitsy</code>. If you installed it with Homebrew, <code>brew uninstall --zap --cask nitsy</code> removes the app and its settings.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUESTIONS PEOPLE ASK: open <h3> + paragraphs, on purpose NOT <details> and NOT in the
+         FAQPage schema: the first sentence is a self-contained answer. -->
+    <section class="section" id="questions">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Questions people ask</h2>
+            </div>
+            <div class="asked">
+                <div class="asked-item">
+                    <h3>Why don't the brightness keys work on an external monitor on a Mac?</h3>
+                    <p>Because macOS only controls the brightness of the built-in screen and Apple's own displays. Other monitors take brightness commands over DDC/CI, which macOS does not send, so the keys do nothing for them until an app such as Nitsy sends those commands.</p>
+                </div>
+                <div class="asked-item">
+                    <h3>How do I change an external monitor's brightness on a Mac?</h3>
+                    <p>Use the monitor's own buttons, or an app that speaks DDC/CI, such as Nitsy. Nitsy turns the Mac's brightness keys and a menu bar slider into DDC/CI commands, so the monitor's backlight changes the way the built-in screen's does.</p>
+                </div>
+                <div class="asked-item">
+                    <h3>What is DDC/CI?</h3>
+                    <p>DDC/CI (Display Data Channel Command Interface) is a VESA standard that lets a computer read and change a monitor's settings, such as brightness, over the video cable. Most monitors support it; some ship with it switched off in their on-screen menu.</p>
+                </div>
+                <div class="asked-item">
+                    <h3>Is lowering the backlight better than a software dimmer?</h3>
+                    <p>Usually, yes. Lowering the backlight makes the panel give off less light, exactly as the monitor's own buttons do. A software dimmer darkens the picture while the backlight stays fully on, which lowers contrast.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>Free and open source. Nothing to sign up for.</h2>
+            <p class="lead">Download Nitsy, press a brightness key, and the monitor follows.</p>
+            <a href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg" class="button">Download for Mac</a>
+            <p class="muted fine">Or with Homebrew: <code>brew install --cask unibrix/nitsy/nitsy</code>. The code is on <a href="https://github.com/unibrix/nitsy">GitHub</a>.</p>
+        </div>
+    </section>
+</main>
+
+<!-- chrome:footer (identical on every page; edit here, then run python3 scripts/sync_chrome.py) -->
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-about">
+            <p class="footer-heading">Nitsy</p>
+            <p>Free, open-source brightness control for external monitors on Apple Silicon Macs.</p>
+            <a href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg">Download for Mac</a>
+        </div>
+        <nav aria-label="Project">
+            <p class="footer-heading">Project</p>
+            <ul>
+                <li><a href="https://github.com/unibrix/nitsy">Source code</a></li>
+                <li><a href="https://github.com/unibrix/nitsy/releases">Releases</a></li>
+                <li><a href="https://github.com/unibrix/nitsy/blob/main/CHANGELOG.md">Changelog</a></li>
+                <li><a href="https://github.com/unibrix/nitsy/issues/new/choose">Report a problem</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <p class="footer-heading">Site</p>
+            <ul>
+                <li><a href="/#faq">FAQ</a></li>
+                <li><a href="/privacy.html">Privacy Policy</a></li>
+            </ul>
+        </nav>
+        <div>
+            <p class="footer-heading">Please note</p>
+            <p>Nitsy is an independent open-source project, not affiliated with or endorsed by Apple. Apple, Mac and macOS are trademarks of Apple Inc.</p>
+        </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> Nitsy. Open source under the MIT License.</p>
+</footer>
+<!-- /chrome:footer -->
+<script src="site.js?v=2"></script>
+</body>
+</html>

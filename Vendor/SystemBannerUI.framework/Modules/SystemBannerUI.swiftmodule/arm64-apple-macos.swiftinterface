@@ -1,0 +1,35 @@
+// swift-interface-format-version: 1.0
+// swift-module-flags: -target arm64-apple-macos26.0 -enable-library-evolution -swift-version 5 -module-name SystemBannerUI
+//
+// A hand-written subset of macOS 27's private SystemBannerUI framework: only the declarations Nitsy uses to show the
+// system brightness banner (Sources/Nitsy/OSD/SystemBannerPopup.swift). The names and signatures match the symbols the
+// framework exports, so calls resolve against the real framework; Nitsy links it weakly and checks it at runtime.
+import Swift
+import SwiftUI
+
+/// What a banner shows. The real protocol has requirements Nitsy never calls; it uses the system's own conformances.
+public protocol SystemBannerContent {
+}
+
+/// The display brightness banner's content. Nitsy builds its value field by field (see BrightnessBannerFields).
+public struct DisplayBrightnessSystemBannerContent : SystemBannerUI.SystemBannerContent {
+}
+
+public enum SystemBannerKeepAliveReason {
+}
+
+/// The presenter's host: told when the banner must stay up (pointer over it, a drag) and when it has gone.
+public protocol SystemBannerPresentationHost : AnyObject {
+  func presenter(_ presenter: SystemBannerUI.SystemBannerPresenter, stayVisibleFor reasons: [SystemBannerUI.SystemBannerKeepAliveReason])
+  func presenterDidDismissSystemBanner(_ presenter: SystemBannerUI.SystemBannerPresenter, transitioning: Swift.Bool)
+}
+
+/// Holds the banner's content and makes its views; the host puts them in a window.
+open class SystemBannerPresenter {
+  public init()
+  open var presentationHost: (any SystemBannerUI.SystemBannerPresentationHost)? { get set }
+  open func present<A>(_ content: A) -> Swift.Bool where A : SystemBannerUI.SystemBannerContent
+  open func dismiss(animated: Swift.Bool, completion: @escaping () -> Swift.Void) -> Swift.Bool
+  open func makeBannerView(for: Swift.Int) -> some SwiftUI.View
+  deinit
+}

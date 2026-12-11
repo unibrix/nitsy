@@ -1,0 +1,108 @@
+/* ============================================================
+   THEME SCHEMA
+   Every theme file defines all of these tokens, once for light
+   and once for dark (the dark block is repeated for the explicit
+   html[data-theme="dark"] case and the system-preference case).
+   Layout CSS in styles.css only ever reads these.
+
+   Surfaces   --paper (page)  --surface (panels)  --surface-2  --line (hairlines)  --hero-bg
+   Text       --ink  --muted
+   Accent     --accent (controls)  --accent-ink (links on paper)  --focus
+   Buttons    --cta-bg  --cta-ink
+   Type       --font-display  --font-body  --font-mono  --display-weight  --display-tracking
+   Shape      --radius (images, inputs)  --radius-lg (panels)
+   Depth      --phone-shadow (screenshots)  --shot-edge (hairline around a screenshot)
+   Stage      --stage (the panel behind the hero screenshot)  --stage-bar (its menu-bar strip)
+   Rhythm     --section (vertical space between sections)
+
+   Keep the --focus ring high-contrast in both modes. A change to
+   --paper also goes into the two <meta name="theme-color"> values in
+   every page's <head>.
+   ============================================================ */
+/* Theme: Nitsy. Taken from the app icon: a black glass tile around a monitor showing a sunrise.
+   Warm off-white page and near-black ink in light mode, the icon's black glass in dark mode, and the
+   sun's amber as the one accent. --stage is the icon's sunrise sky, behind the hero screenshot. */
+
+@font-face {
+    font-family: "Instrument Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Instrument Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../fonts/instrument-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+    color-scheme: light;
+    --paper: #f7f6f3;
+    --surface: #eeece7;
+    --surface-2: #e3e0d9;
+    --line: #dedad2;
+    --hero-bg: #f7f6f3;
+    --ink: #18181b;
+    --muted: #5b5a62;
+    --accent: #f0a020;
+    --accent-ink: #a34a07;
+    --focus: #0b57d0;
+    --cta-bg: #18181b;
+    --cta-ink: #ffffff;
+    --phone-shadow: drop-shadow(0 18px 30px rgba(24, 24, 27, 0.18)) drop-shadow(0 2px 4px rgba(24, 24, 27, 0.08));
+    --shot-edge: rgba(24, 24, 27, 0.12);
+    --stage: linear-gradient(180deg, #1c1f5c 0%, #2b2a78 38%, #7a4b86 62%, #e0733e 84%, #ffc24d 100%);
+    --stage-bar: rgba(255, 255, 255, 0.18);
+    --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --display-weight: 700;
+    --display-tracking: -0.03em;
+    --radius: 16px;
+    --radius-lg: 28px;
+    --section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121214;
+    --surface: #1b1b1f;
+    --surface-2: #242429;
+    --line: #2c2c32;
+    --hero-bg: #121214;
+    --ink: #f2f0eb;
+    --muted: #a9a7a1;
+    --accent: #ffbe45;
+    --accent-ink: #ffc35a;
+    --focus: #ffd60a;
+    --cta-bg: #ffbe45;
+    --cta-ink: #1a1408;
+    --phone-shadow: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    --shot-edge: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="system"] {
+        color-scheme: dark;
+        --paper: #121214;
+        --surface: #1b1b1f;
+        --surface-2: #242429;
+        --line: #2c2c32;
+        --hero-bg: #121214;
+        --ink: #f2f0eb;
+        --muted: #a9a7a1;
+        --accent: #ffbe45;
+        --accent-ink: #ffc35a;
+        --focus: #ffd60a;
+        --cta-bg: #ffbe45;
+        --cta-ink: #1a1408;
+        --phone-shadow: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        --shot-edge: rgba(255, 255, 255, 0.14);
+    }
+}

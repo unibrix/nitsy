@@ -1,0 +1,76 @@
+# Nitsy
+
+> Free, open-source brightness control for external monitors on Apple Silicon Macs. The keyboard's brightness keys and a menu bar slider change a monitor's real backlight over DDC/CI.
+
+## What is Nitsy?
+
+Nitsy is a free, open-source menu bar app for Apple Silicon Macs (M1 and later) with macOS 13 Ventura or later. macOS only controls the brightness of the built-in screen and Apple displays; Nitsy makes the brightness keys and a menu bar slider change any third-party monitor's own backlight over DDC/CI, with macOS's own brightness popup, and restores each monitor's level after sleep, unlock and dock reconnects. This file is the plain-text summary for AI agents; every page below also has a Markdown mirror at its URL plus `.md`.
+
+## Key Features
+
+- **Brightness keys for external monitors**: the keys change the monitor's backlight over DDC/CI, not a dimming overlay, and show macOS's brightness popup
+- **macOS's own brightness popup**: on macOS 27 the banner that drops from the menu bar (its slider can be dragged); elsewhere, or by choice in Settings, the Classic square bezel
+- **Quarter steps**: hold Option and Shift with a brightness key for a quarter step, as on the built-in screen; Step size Fine moves in 32 steps instead of 16
+- **Menu bar slider**: one per monitor
+- **Several monitors**: Unified moves them all together; Separate gives each its own slider, and the keys adjust the display under the pointer
+- **Restores brightness**: after sleep, unlock and dock reconnects, never below a per-monitor floor
+- **Optional automatic brightness**: follows the built-in or an Apple display, or with the lid closed the time of day (sunrise and sunset for the time zone, no location access); learns from the user's own changes
+- **Leaves macOS alone**: the built-in screen and Apple displays stay with macOS
+- **Safe mode**: hold Shift at launch to skip every automatic brightness change for that session
+- **Coexists with BetterDisplay, MonitorControl and Lunar**: while one runs, Nitsy leaves the keys and restores to it
+- **Languages**: English, Ukrainian, Polish, French, Spanish, German, Japanese, Simplified Chinese
+
+## Requirements and limits
+
+- Apple Silicon Mac, macOS 13 Ventura or later; Intel Macs are not supported
+- A monitor with DDC/CI enabled, over USB-C, Thunderbolt, DisplayPort or HDMI; some docks, KVM switches and HDMI adapters do not pass DDC/CI through
+- The brightness keys need the Accessibility permission; the sliders work without it
+- Changes brightness only: not contrast, volume or input, and not below the monitor's minimum
+- Uses private macOS APIs, like every DDC app, so it is not on the Mac App Store; it is signed and notarized by Apple
+
+## Get it
+
+- Download: https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg
+- Homebrew: `brew install --cask unibrix/nitsy/nitsy`
+- Source code (MIT license): https://github.com/unibrix/nitsy
+- Updates: built in (Sparkle), opt-in on the second launch
+
+## Cost Model
+
+Free and open source under the MIT license. No ads, no subscription, no in-app purchases.
+
+## Privacy
+
+- No account, no analytics, no telemetry
+- Settings stay on the Mac (`~/Library/Application Support/Nitsy` and the app's preferences)
+- The only network traffic is the optional update check: the feed https://nitsy.app/appcast.xml about once a day, and the update itself from GitHub
+- The website sets no cookies, runs no analytics and loads nothing from other sites
+
+## Common Questions
+
+**Q: Does Nitsy work with my monitor?**
+A: Most likely, if it is a third-party monitor with DDC/CI turned on in its own menu; some docks, KVM switches and HDMI adapters do not pass DDC/CI through.
+
+**Q: Can I change the brightness in smaller steps?**
+A: Yes: hold Option and Shift while pressing a brightness key for a quarter step, as on the Mac's built-in screen, or set Step size to Fine in Settings for 32 steps instead of 16.
+
+**Q: What does Nitsy cost?**
+A: Nothing: it is free and open source under the MIT license.
+
+**Q: Does Nitsy collect any data?**
+A: No: there is no account and no analytics, and the only network traffic is the optional update check.
+
+**Q: Why is Nitsy not on the Mac App Store?**
+A: It needs private macOS APIs to talk to monitors over DDC/CI, which the Mac App Store does not allow; it is signed and notarized by Apple instead.
+
+## Core
+
+- [Nitsy homepage](https://nitsy.app/index.html.md): features, how it works, install, limits, FAQ (HTML: https://nitsy.app/)
+
+## Guides
+
+<!-- - [Guide title](https://nitsy.app/<slug>.html.md): one line on what it answers (HTML: https://nitsy.app/<slug>.html) -->
+
+## Legal
+
+- [Privacy policy](https://nitsy.app/privacy.html.md): what the app keeps, the update check, and the website (HTML: https://nitsy.app/privacy.html)

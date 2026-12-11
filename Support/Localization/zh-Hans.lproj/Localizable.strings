@@ -1,0 +1,119 @@
+/* Nitsy, Simplified Chinese. Keys are the English text. Check with scripts/check-localizations.sh. */
+
+/* Menu */
+"Nitsy" = "Nitsy";
+"Brightness" = "亮度";
+"Unified moves every display together; Separate gives each its own slider and keys follow the pointer." = "“统一”会同时调整所有显示器；“分开”为每台显示器提供独立的滑块，按键作用于指针所在的显示器。";
+"Nitsy is turned off for every connected display. Turn them back on in Settings › Displays." = "已对所有连接的显示器关闭 Nitsy。请在“设置” › “显示器”中重新打开。";
+"Only Apple displays are connected: %@." = "仅连接了 Apple 显示器：%@。";
+"the built-in display" = "内建显示器";
+"macOS controls their brightness itself, so Nitsy stays out of the way. Connect an external monitor and Nitsy picks it up." = "macOS 会自行控制它们的亮度，因此 Nitsy 不会介入。连接外接显示器后，Nitsy 会接管它。";
+"No external display with DDC was found." = "未找到支持 DDC 的外接显示器。";
+"Built-in and Apple displays are not controlled by Nitsy. Check that DDC/CI is on in the monitor's own menu." = "Nitsy 不控制内建显示器和 Apple 显示器。请检查显示器自身菜单中是否已打开 DDC/CI。";
+"Rescan" = "重新扫描";
+"Settings…" = "设置…";
+"Quit Nitsy" = "退出 Nitsy";
+"main" = "主显示器";
+"Reading brightness…" = "正在读取亮度…";
+"Not answering over DDC. Check that DDC/CI is on in the monitor's menu." = "没有通过 DDC 响应。请检查显示器菜单中是否已打开 DDC/CI。";
+"All displays" = "所有显示器";
+"Nitsy brightness" = "Nitsy 亮度";
+
+/* Messages at the top of the menu */
+"Safe mode: no automatic brightness changes until Nitsy restarts." = "安全模式：在 Nitsy 重新启动之前不会自动更改亮度。";
+"%@ is also running and may react to the brightness keys too." = "%@ 也在运行，可能同样会响应亮度键。";
+"Leave the keys to %@" = "将按键交给 %@";
+"%@ is running, so Nitsy leaves the brightness keys to it. Sliders still work." = "%@ 正在运行，因此 Nitsy 将亮度键交给它处理。滑块仍可使用。";
+"Use Nitsy for the keys" = "用 Nitsy 处理按键";
+"The brightness keys need the Accessibility permission. If System Settings already shows Nitsy as on, remove it there with −, then click Allow… again." = "亮度键需要“辅助功能”权限。如果“系统设置”中已显示 Nitsy 为打开状态，请在那里用“−”移除它，然后再次点按“允许…”。";
+"Allow…" = "允许…";
+
+/* Choices */
+"Unified" = "统一";
+"Separate" = "分开";
+"Display under the pointer" = "指针所在的显示器";
+"Main display" = "主显示器";
+"macOS banner" = "macOS 横幅";
+"Classic" = "经典";
+
+/* Settings: tabs */
+"General" = "通用";
+"Appearance" = "外观";
+"Displays" = "显示器";
+"Advanced" = "高级";
+"About this setting" = "关于此设置";
+
+/* Settings: General */
+"Launch at login" = "登录时打开";
+"Approve Nitsy in System Settings › General › Login Items." = "请在“系统设置” › “通用” › “登录项”中批准 Nitsy。";
+"Brightness keys" = "亮度键";
+"Control external displays" = "控制外接显示器";
+"Accessibility permission" = "辅助功能权限";
+"macOS asks for this permission before an app may react to the brightness keys. Nitsy uses it for nothing else. If System Settings already shows Nitsy turned on, remove Nitsy there with −, then click Allow… again." = "App 必须获得此权限，才能响应亮度键。Nitsy 不会将它用于其他任何用途。如果“系统设置”中已显示 Nitsy 为打开状态，请在那里用“−”移除 Nitsy，然后再次点按“允许…”。";
+"Use them while %@ is running" = "%@ 运行时仍使用";
+"%@ also reacts to the brightness keys, so Nitsy leaves the keys to it. Turn this on to have Nitsy handle them anyway. The menu's sliders work either way." = "%@ 也会响应亮度键，因此 Nitsy 将按键交给它处理。打开此项可让 Nitsy 仍然处理按键。菜单中的滑块在任何情况下都可使用。";
+"Popup" = "弹出窗口";
+"Style" = "样式";
+"Show the percentage" = "显示百分比";
+"Menu" = "菜单";
+"Step size" = "步长";
+"Normal" = "标准";
+"Fine" = "精细";
+"Normal moves in %lld steps, like the Mac's own brightness keys. Fine moves in %lld. Hold Option and Shift while pressing a key for a quarter step." = "“标准”将范围分为 %lld 级，与 Mac 自带的亮度键相同。“精细”分为 %lld 级。按下按键时按住 Option 键和 Shift 键，可调整四分之一级。";
+"Automatic" = "自动";
+"Several displays" = "多台显示器";
+"Unified moves all displays together, starting from the main display's level. Separate gives each display its own level, with its own slider in the menu." = "“统一”以主显示器的亮度为起点，同时调整所有显示器。“分开”让每台显示器拥有各自的亮度，并在菜单中有各自的滑块。";
+"Keys adjust" = "按键调整";
+"Which display the brightness keys change: the one under the pointer, or always the main display." = "亮度键调整哪台显示器：指针所在的显示器，或始终是主显示器。";
+"Restore brightness after sleep and reconnect" = "睡眠和重新连接后恢复亮度";
+"Pause while only Apple displays are connected" = "仅连接 Apple 显示器时暂停";
+"The built-in display and Apple monitors already have brightness control in macOS. With this on, Nitsy does nothing while only they are connected, and starts again when another monitor appears." = "内建显示器和 Apple 显示器已在 macOS 中提供亮度控制。打开此项后，仅连接这些显示器时 Nitsy 不做任何操作，连接其他显示器后会再次开始工作。";
+
+/* Automatic brightness */
+"Adjust brightness automatically" = "自动调节亮度";
+"While the built-in display or an Apple display is on, your monitors follow its brightness, which macOS adjusts to the light in the room. Otherwise they follow the time of day: dimmer after sunset, brighter after sunrise, for your time zone, without asking for your location. Change a monitor's brightness yourself and Nitsy remembers how bright you like it at that moment. To start over, use Forget in Displays." = "当内建显示器或 Apple 显示器开启时，你的显示器会跟随它的亮度，而 macOS 会根据房间光线调节该亮度。否则，它们会跟随一天中的时间：日落后变暗，日出后变亮，依据你的时区，无需获取你的位置。自行更改某台显示器的亮度后，Nitsy 会记住你在这个时间喜欢的亮度。如需重新开始，请在“显示器”中使用“忘记”。";
+"Following the built-in display." = "正在跟随内建显示器。";
+"Following %@." = "正在跟随 %@。";
+"Apple display" = "Apple 显示器";
+"Following the time of day." = "正在跟随一天中的时间。";
+"Paused in safe mode." = "已在安全模式下暂停。";
+"Paused while %@ is running." = "%@ 运行期间已暂停。";
+"Nothing to follow: no built-in display is on, and your time zone has no known location." = "无可跟随：没有开启的内建显示器，且你的时区没有已知位置。";
+"Auto" = "自动";
+"Adjust brightness automatically is on in Settings." = "已在“设置”中打开“自动调节亮度”。";
+"Learned brightness" = "已学习的亮度";
+"With Adjust brightness automatically on, Nitsy learns how bright you like this monitor from your own changes: at each brightness of the display it follows, and at each time of day. Forget clears that, and Nitsy starts again from the monitor's current level." = "打开“自动调节亮度”后，Nitsy 会从你自己的更改中学习你喜欢这台显示器的亮度：针对所跟随显示器的每种亮度，以及一天中的每个时间。“忘记”会清除这些学习内容，Nitsy 将从显示器当前的亮度重新开始。";
+"Forget" = "忘记";
+"Forgotten" = "已忘记";
+
+/* Settings: Displays */
+"Control brightness" = "控制亮度";
+"Never restore below" = "恢复时不低于";
+"After sleep, unlock or reconnecting, Nitsy sets the monitor back to its last level, unless that level is below this one. Then the monitor keeps the level it came back with, so it never wakes up nearly black. The keys and the slider can still go lower." = "睡眠、解锁或重新连接后，Nitsy 会将显示器恢复到上次的亮度，除非该亮度低于此值。此时显示器保持其恢复时的亮度，因此醒来时不会几乎全黑。按键和滑块仍可调得更低。";
+"Timing" = "时序";
+"How Nitsy paces its messages to this monitor. The defaults suit most monitors. If brightness changes are sometimes missed, send each message more often or lengthen the pause; if the level cannot be read, raise the reply delay." = "Nitsy 向此显示器发送消息的节奏。默认值适合大多数显示器。如果亮度更改偶尔丢失，请增加每条消息的发送次数或延长间隔；如果无法读取亮度，请增加应答延迟。";
+"Send each message" = "每条消息发送";
+"%lld×" = "%lld 次";
+"Pause between repeats" = "重复间隔";
+"%lld ms" = "%lld 毫秒";
+"Reply delay" = "应答延迟";
+"Accept replies with a bad checksum" = "接受校验和错误的应答";
+"Reset to Defaults" = "恢复默认设置";
+
+/* Settings: Advanced */
+"Version" = "版本";
+"Safe mode" = "安全模式";
+"On until Nitsy restarts" = "打开，直到 Nitsy 重新启动";
+"Hold Shift while Nitsy starts for safe mode: no automatic brightness changes for that session." = "启动 Nitsy 时按住 Shift 键可进入安全模式：该次会话中不会自动更改亮度。";
+"Diagnostics" = "诊断信息";
+"Copy" = "拷贝";
+"Copied" = "已拷贝";
+"Saved display settings" = "已存储的显示器设置";
+"Show in Finder" = "在访达中显示";
+"Powered by %@" = "由 %@ 提供支持";
+
+/* Updates */
+"Update to Nitsy %@…" = "更新到 Nitsy %@…";
+"Check for updates automatically" = "自动检查更新";
+"Updates" = "更新";
+"Check Now" = "立即检查";

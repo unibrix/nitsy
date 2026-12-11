@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+    <title>Privacy Policy | Nitsy</title>
+    <meta name="description" content="Nitsy privacy policy: no account, no analytics, settings stay on your Mac. The only network traffic is the optional daily update check.">
+    <meta name="robots" content="index, follow">
+    <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="themes/default.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('nitsy_theme')||'system'}catch(e){document.documentElement.dataset.theme='system'}</script>
+    <link rel="canonical" href="https://nitsy.app/privacy.html">
+    <link rel="alternate" type="text/markdown" href="https://nitsy.app/privacy.html.md" title="Markdown version for AI agents">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Privacy Policy - Nitsy">
+    <meta property="og:description" content="Nitsy has no account and no analytics, and nothing about you or your monitors leaves your Mac.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nitsy.app/privacy.html">
+    <meta property="og:site_name" content="Nitsy">
+
+    <link rel="icon" type="image/png" href="images/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://nitsy.app/#organization",
+                "name": "Nitsy",
+                "url": "https://nitsy.app",
+                "logo": {"@type": "ImageObject", "url": "https://nitsy.app/images/logo.png", "width": 512, "height": 512}
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://nitsy.app/#website",
+                "url": "https://nitsy.app",
+                "name": "Nitsy",
+                "publisher": {"@id": "https://nitsy.app/#organization"}
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://nitsy.app/privacy.html#webpage",
+                "name": "Privacy Policy - Nitsy",
+                "description": "Privacy Policy for the Nitsy app and website",
+                "url": "https://nitsy.app/privacy.html",
+                "dateModified": "2026-12-11",
+                "inLanguage": "en",
+                "isPartOf": {"@id": "https://nitsy.app/#website"},
+                "about": {"@id": "https://nitsy.app/#app"},
+                "breadcrumb": {"@id": "https://nitsy.app/privacy.html#breadcrumb"}
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://nitsy.app/privacy.html#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nitsy.app/"},
+                    {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://nitsy.app/privacy.html"}
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- chrome:header (identical on every page; edit here, then run python3 scripts/sync_chrome.py) -->
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="brand" href="/"><img src="/images/favicon.png?v=2" width="64" height="64" alt="">Nitsy</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/#features">Features</a>
+            <a href="/#how">How it works</a>
+            <a href="/#install">Install</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://github.com/unibrix/nitsy">GitHub</a>
+            <a class="nav-cta" href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg">Download</a>
+        </nav>
+        <div class="theme-toggle">
+        <fieldset class="theme-toggle-group">
+            <legend class="visually-hidden">Theme</legend>
+            <label class="theme-option">
+                <input type="radio" name="theme" data-theme-value="light">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span class="visually-hidden">Light theme</span>
+            </label>
+            <label class="theme-option">
+                <input type="radio" name="theme" data-theme-value="dark">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span class="visually-hidden">Dark theme</span>
+            </label>
+            <label class="theme-option">
+                <input type="radio" name="theme" data-theme-value="system">
+                <svg aria-hidden="true" class="icon-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <svg aria-hidden="true" class="icon-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                <span class="visually-hidden">System theme</span>
+            </label>
+        </fieldset>
+    </div>
+    </div>
+</header>
+<!-- /chrome:header -->
+
+
+<main id="main" class="privacy-page">
+    <a href="/" class="back-link">Back to home</a>
+    <h1>Privacy Policy</h1>
+    <!-- "Last updated" must equal the schema dateModified and the sitemap lastmod. Bump all three together. -->
+    <p class="last-updated">Last updated: December 11, 2026</p>
+
+    <p>Nitsy is a free, open-source Mac app that controls the brightness of external monitors. This policy covers the app and this website, nitsy.app. The short version: Nitsy has no account and no analytics, and nothing about you or your monitors leaves your Mac. The code is public on <a href="https://github.com/unibrix/nitsy">GitHub</a>, so every statement below can be checked.</p>
+
+    <h2>What stays on your Mac</h2>
+    <p>Nitsy keeps its settings on your Mac and nowhere else:</p>
+    <ul>
+        <li>For each monitor: its name and the identity it reports (from its EDID), its last brightness, the lowest level Nitsy restores, and its timing settings, in <code>~/Library/Application Support/Nitsy</code>.</li>
+        <li>Your preferences, such as the popup style, how several monitors behave and whether updates are checked automatically, in the app's macOS preferences.</li>
+    </ul>
+    <p>The diagnostics report in Settings › Advanced, and the same lines in macOS's own log, stay on your Mac too. They leave it only if you copy them somewhere yourself, for example into an issue on GitHub.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+        <li><strong>Accessibility</strong> lets Nitsy see the brightness keys. It listens to the system's brightness and media key events only, never to what you type. Without the permission the menu bar sliders still work.</li>
+        <li><strong>Location</strong> is never requested. Automatic brightness by time of day works out sunrise and sunset from your Mac's time zone.</li>
+        <li><strong>Launch at login</strong>, if you turn it on, uses macOS's own login items.</li>
+    </ul>
+
+    <h2>Update checks</h2>
+    <p>On its second launch, Nitsy asks whether to check for updates automatically; you can change this at any time in Settings › Advanced. When checks are on, Nitsy downloads the update feed at <a href="https://nitsy.app/appcast.xml">nitsy.app/appcast.xml</a> about once a day. Check Now in Settings › Advanced makes the same request when you choose. The request carries what every web request carries, your IP address, and a user agent naming Nitsy's version. It sends no identifier and no profile of your Mac. When you install an update, Nitsy downloads it from GitHub.</p>
+    <p>The feed is hosted by GitHub Pages and the downloads by GitHub Releases, so GitHub handles these requests, under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>. We receive no logs of them.</p>
+
+    <h2>This website</h2>
+    <p>nitsy.app is a static site hosted by GitHub Pages. It sets no cookies, runs no analytics and loads nothing from other sites; even its font is served from here. GitHub processes your IP address to deliver the pages, under the same GitHub Privacy Statement. If you pick a light or dark theme, the choice is saved in your browser's local storage and is never sent anywhere.</p>
+
+    <h2>Others who handle data</h2>
+    <ul>
+        <li><strong>GitHub</strong> hosts this website, the update feed, the downloads and the source code. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a></li>
+        <li><strong>Apple</strong>: the first time you open Nitsy, macOS checks its notarization with Apple. That check is part of macOS. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
+        <li><strong>Homebrew</strong>, if you install Nitsy with it, has analytics of its own, which you can turn off. <a href="https://docs.brew.sh/Analytics" target="_blank" rel="noopener">Homebrew's analytics</a></li>
+    </ul>
+
+    <h2>What we do not collect</h2>
+    <ul>
+        <li>No name, email address, Apple ID or any other personal detail. There is no account.</li>
+        <li>No analytics, telemetry, crash reports or advertising identifiers, in the app or on this site.</li>
+        <li>Nothing about your monitors, your screens or how you use them.</li>
+        <li>We do not sell, rent or share data, because we hold none.</li>
+    </ul>
+
+    <h2>Deleting your data</h2>
+    <p>Quit Nitsy and move it from Applications to the Trash. To leave nothing behind, also delete:</p>
+    <ul>
+        <li><code>~/Library/Application Support/Nitsy</code></li>
+        <li><code>~/Library/Preferences/app.nitsy.Nitsy.plist</code></li>
+        <li><code>~/Library/Caches/app.nitsy.Nitsy</code> and <code>~/Library/HTTPStorages/app.nitsy.Nitsy</code>, used by the update checks</li>
+    </ul>
+    <p>If you installed Nitsy with Homebrew, <code>brew uninstall --zap --cask nitsy</code> removes the app and all of these. To clear the theme choice on this site, clear its site data in your browser.</p>
+
+    <h2>Your rights</h2>
+    <p>Data-protection laws such as the GDPR in Europe and the CCPA and CPRA in California give you the right to access, correct and delete personal data about you, and to object to its use. Nitsy and this website collect no personal data about you, so we hold nothing to access, correct or delete.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If Nitsy ever starts handling data differently, this page changes first, with a new date at the top. Every earlier version is in the <a href="https://github.com/unibrix/nitsy/commits/main/website/privacy.html">page's history on GitHub</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Nitsy is an open-source project, so questions about privacy, like everything else, go to an <a href="https://github.com/unibrix/nitsy/issues">issue on GitHub</a>. Issues are public: leave personal details out. To report a security problem privately, use <a href="https://github.com/unibrix/nitsy/security/advisories/new">GitHub's private vulnerability reporting</a>.</p>
+</main>
+
+<!-- chrome:footer (identical on every page; edit here, then run python3 scripts/sync_chrome.py) -->
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-about">
+            <p class="footer-heading">Nitsy</p>
+            <p>Free, open-source brightness control for external monitors on Apple Silicon Macs.</p>
+            <a href="https://github.com/unibrix/nitsy/releases/latest/download/Nitsy.dmg">Download for Mac</a>
+        </div>
+        <nav aria-label="Project">
+            <p class="footer-heading">Project</p>
+            <ul>
+                <li><a href="https://github.com/unibrix/nitsy">Source code</a></li>
+                <li><a href="https://github.com/unibrix/nitsy/releases">Releases</a></li>
+                <li><a href="https://github.com/unibrix/nitsy/blob/main/CHANGELOG.md">Changelog</a></li>
+                <li><a href="https://github.com/unibrix/nitsy/issues/new/choose">Report a problem</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Site">
+            <p class="footer-heading">Site</p>
+            <ul>
+                <li><a href="/#faq">FAQ</a></li>
+                <li><a href="/privacy.html">Privacy Policy</a></li>
+            </ul>
+        </nav>
+        <div>
+            <p class="footer-heading">Please note</p>
+            <p>Nitsy is an independent open-source project, not affiliated with or endorsed by Apple. Apple, Mac and macOS are trademarks of Apple Inc.</p>
+        </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> Nitsy. Open source under the MIT License.</p>
+</footer>
+<!-- /chrome:footer -->
+<script src="site.js?v=2"></script>
+</body>
+</html>

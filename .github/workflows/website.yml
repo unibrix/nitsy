@@ -1,0 +1,58 @@
+name: Website checks
+
+# Verifies that the committed .md mirrors match their HTML source of truth, and that the SEO rules hold. Runs on every
+# pull request, because main's branch rules require it to pass.
+# Regenerate locally with website/scripts/html_to_md.py.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "website/**.html"
+      - "website/**.html.md"
+      - "website/sitemap.xml"
+      - "website/llms.txt"
+      - "website/scripts/**"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-checks-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: website
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: pip install "beautifulsoup4>=4.12,<5" "markdownify>=0.13,<2"
+
+      - name: SEO rules
+        run: python3 scripts/check_seo.py
+
+      - name: Header and footer identical on every page
+        run: python3 scripts/sync_chrome.py --check
+
+      - name: Verify generated Markdown mirrors are committed
+        run: |
+          python3 scripts/html_to_md.py
+          if [[ -n "$(git status --porcelain -- '*.html.md')" ]]; then
+            echo "Markdown mirrors are missing or stale. Run: python3 website/scripts/html_to_md.py"
+            git status --short -- '*.html.md'
+            git diff -- '*.html.md'
+            exit 1
+          fi

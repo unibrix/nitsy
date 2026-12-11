@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nitsy's update feed. Every installed copy reads it (Info.plist SUFeedURL), so its address must never change.
+     scripts/release.sh adds the entries; Sparkle checks each download's EdDSA signature and Developer ID. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Nitsy</title>
+    <link>https://nitsy.app/</link>
+    <description>Updates for Nitsy, brightness control for external monitors on Apple Silicon Macs.</description>
+    <language>en</language>
+    <!-- Releases, newest first. scripts/release.sh adds each one below this line. -->
+  </channel>
+</rss>

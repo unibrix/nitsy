@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode / Swift Package Manager
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+Package.resolved.bak
+
+# Signing and release artefacts
+*.dmg
+*.zip
+*.p12
+*.cer
+*.mobileprovision
+build/
+dist/
+
+# Local code-signing identity for scripts/build-app.sh
+.signing-identity
+
+# Local notes for Claude Code
+CLAUDE.local.md

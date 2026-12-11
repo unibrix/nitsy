@@ -1,0 +1,119 @@
+/* Nitsy, Japanese. Keys are the English text. Check with scripts/check-localizations.sh. */
+
+/* Menu */
+"Nitsy" = "Nitsy";
+"Brightness" = "明るさ";
+"Unified moves every display together; Separate gives each its own slider and keys follow the pointer." = "「統合」はすべてのディスプレイをまとめて変更します。「個別」は各ディスプレイに専用のスライダを用意し、キーはポインタのあるディスプレイに働きます。";
+"Nitsy is turned off for every connected display. Turn them back on in Settings › Displays." = "接続されているすべてのディスプレイでNitsyがオフになっています。「設定」›「ディスプレイ」でもう一度オンにしてください。";
+"Only Apple displays are connected: %@." = "Appleのディスプレイだけが接続されています：%@。";
+"the built-in display" = "内蔵ディスプレイ";
+"macOS controls their brightness itself, so Nitsy stays out of the way. Connect an external monitor and Nitsy picks it up." = "これらの明るさはmacOS自身が制御するため、Nitsyは何もしません。外部モニタを接続すると、Nitsyがそのモニタを制御します。";
+"No external display with DDC was found." = "DDC対応の外部ディスプレイが見つかりませんでした。";
+"Built-in and Apple displays are not controlled by Nitsy. Check that DDC/CI is on in the monitor's own menu." = "Nitsyは内蔵ディスプレイとAppleのディスプレイを制御しません。モニタ本体のメニューでDDC/CIがオンになっているか確認してください。";
+"Rescan" = "再検索";
+"Settings…" = "設定…";
+"Quit Nitsy" = "Nitsyを終了";
+"main" = "メイン";
+"Reading brightness…" = "明るさを読み取り中…";
+"Not answering over DDC. Check that DDC/CI is on in the monitor's menu." = "DDCで応答がありません。モニタのメニューでDDC/CIがオンになっているか確認してください。";
+"All displays" = "すべてのディスプレイ";
+"Nitsy brightness" = "Nitsyの明るさ";
+
+/* Messages at the top of the menu */
+"Safe mode: no automatic brightness changes until Nitsy restarts." = "セーフモード：Nitsyを再起動するまで明るさを自動で変更しません。";
+"%@ is also running and may react to the brightness keys too." = "%@も起動していて、明るさキーに反応する可能性があります。";
+"Leave the keys to %@" = "キーを%@に任せる";
+"%@ is running, so Nitsy leaves the brightness keys to it. Sliders still work." = "%@が起動しているため、Nitsyは明るさキーをそちらに任せています。スライダは引き続き使えます。";
+"Use Nitsy for the keys" = "キーにNitsyを使用";
+"The brightness keys need the Accessibility permission. If System Settings already shows Nitsy as on, remove it there with −, then click Allow… again." = "明るさキーには「アクセシビリティ」の許可が必要です。「システム設定」でNitsyがすでにオンになっている場合は、そこで「−」を使ってNitsyを削除してから、もう一度「許可…」をクリックしてください。";
+"Allow…" = "許可…";
+
+/* Choices */
+"Unified" = "統合";
+"Separate" = "個別";
+"Display under the pointer" = "ポインタのあるディスプレイ";
+"Main display" = "メインディスプレイ";
+"macOS banner" = "macOSバナー";
+"Classic" = "クラシック";
+
+/* Settings: tabs */
+"General" = "一般";
+"Appearance" = "外観";
+"Displays" = "ディスプレイ";
+"Advanced" = "詳細";
+"About this setting" = "この設定について";
+
+/* Settings: General */
+"Launch at login" = "ログイン時に開く";
+"Approve Nitsy in System Settings › General › Login Items." = "「システム設定」›「一般」›「ログイン項目」でNitsyを許可してください。";
+"Brightness keys" = "明るさキー";
+"Control external displays" = "外部ディスプレイを制御";
+"Accessibility permission" = "アクセシビリティの許可";
+"macOS asks for this permission before an app may react to the brightness keys. Nitsy uses it for nothing else. If System Settings already shows Nitsy turned on, remove Nitsy there with −, then click Allow… again." = "アプリが明るさキーに反応するには、この許可が必要です。Nitsyはほかの目的には使いません。「システム設定」でNitsyがすでにオンになっている場合は、そこで「−」を使ってNitsyを削除してから、もう一度「許可…」をクリックしてください。";
+"Use them while %@ is running" = "%@の起動中も使用";
+"%@ also reacts to the brightness keys, so Nitsy leaves the keys to it. Turn this on to have Nitsy handle them anyway. The menu's sliders work either way." = "%@も明るさキーに反応するため、Nitsyはキーをそちらに任せています。オンにすると、それでもNitsyがキーを処理します。メニューのスライダはどちらの場合も使えます。";
+"Popup" = "ポップアップ";
+"Style" = "スタイル";
+"Show the percentage" = "パーセントを表示";
+"Menu" = "メニュー";
+"Step size" = "ステップ幅";
+"Normal" = "標準";
+"Fine" = "細かい";
+"Normal moves in %lld steps, like the Mac's own brightness keys. Fine moves in %lld. Hold Option and Shift while pressing a key for a quarter step." = "「標準」は範囲を%lld段階に分けます（Mac本体の明るさキーと同じ）。「細かい」は%lld段階です。キーを押すときにOptionキーとShiftキーを押したままにすると、1/4段階ずつ変わります。";
+"Automatic" = "自動";
+"Several displays" = "複数のディスプレイ";
+"Unified moves all displays together, starting from the main display's level. Separate gives each display its own level, with its own slider in the menu." = "「統合」はメインディスプレイの明るさを基準に、すべてのディスプレイをまとめて変更します。「個別」は各ディスプレイに専用の明るさと、メニューのスライダを用意します。";
+"Keys adjust" = "キーで調整";
+"Which display the brightness keys change: the one under the pointer, or always the main display." = "明るさキーで変更するディスプレイ：ポインタのあるディスプレイか、常にメインディスプレイか。";
+"Restore brightness after sleep and reconnect" = "スリープや再接続のあとに明るさを戻す";
+"Pause while only Apple displays are connected" = "Appleのディスプレイだけのときは一時停止";
+"The built-in display and Apple monitors already have brightness control in macOS. With this on, Nitsy does nothing while only they are connected, and starts again when another monitor appears." = "内蔵ディスプレイとAppleのモニタは、macOSで明るさを調整できます。オンにすると、これらだけが接続されている間はNitsyは何もせず、ほかのモニタが接続されると再び動作します。";
+
+/* Automatic brightness */
+"Adjust brightness automatically" = "明るさを自動調整";
+"While the built-in display or an Apple display is on, your monitors follow its brightness, which macOS adjusts to the light in the room. Otherwise they follow the time of day: dimmer after sunset, brighter after sunrise, for your time zone, without asking for your location. Change a monitor's brightness yourself and Nitsy remembers how bright you like it at that moment. To start over, use Forget in Displays." = "内蔵ディスプレイまたはAppleのディスプレイがオンのあいだは、モニタはその明るさに合わせます。その明るさはmacOSが部屋の明るさに応じて調整します。それ以外のときは時間帯に合わせ、お使いのタイムゾーンで日没後は暗く、日の出後は明るくします。位置情報は求めません。モニタの明るさを自分で変更すると、Nitsyはその時間帯の好みの明るさを覚えます。最初からやり直すには、「ディスプレイ」で「忘れる」をクリックします。";
+"Following the built-in display." = "内蔵ディスプレイに合わせています。";
+"Following %@." = "%@に合わせています。";
+"Apple display" = "Appleのディスプレイ";
+"Following the time of day." = "時間帯に合わせています。";
+"Paused in safe mode." = "セーフモードのため一時停止中です。";
+"Paused while %@ is running." = "%@の起動中は一時停止しています。";
+"Nothing to follow: no built-in display is on, and your time zone has no known location." = "合わせる対象がありません：内蔵ディスプレイがオフで、タイムゾーンの位置も不明です。";
+"Auto" = "自動";
+"Adjust brightness automatically is on in Settings." = "「設定」で「明るさを自動調整」がオンになっています。";
+"Learned brightness" = "学習した明るさ";
+"With Adjust brightness automatically on, Nitsy learns how bright you like this monitor from your own changes: at each brightness of the display it follows, and at each time of day. Forget clears that, and Nitsy starts again from the monitor's current level." = "「明るさを自動調整」がオンのとき、Nitsyはあなた自身の変更から、このモニタの好みの明るさを学習します。合わせているディスプレイの明るさごと、また時間帯ごとに学習します。「忘れる」をクリックすると学習内容が消去され、Nitsyはモニタの現在の明るさから学習し直します。";
+"Forget" = "忘れる";
+"Forgotten" = "忘れました";
+
+/* Settings: Displays */
+"Control brightness" = "明るさを制御";
+"Never restore below" = "これより下には戻さない";
+"After sleep, unlock or reconnecting, Nitsy sets the monitor back to its last level, unless that level is below this one. Then the monitor keeps the level it came back with, so it never wakes up nearly black. The keys and the slider can still go lower." = "スリープ、ロック解除、再接続のあと、Nitsyはモニタを最後の明るさに戻します。ただし、その明るさがこの値より低い場合は戻さず、モニタは復帰したときの明るさのままになるため、真っ暗に近い状態で目覚めることはありません。キーやスライダではこれより下げられます。";
+"Timing" = "タイミング";
+"How Nitsy paces its messages to this monitor. The defaults suit most monitors. If brightness changes are sometimes missed, send each message more often or lengthen the pause; if the level cannot be read, raise the reply delay." = "Nitsyがこのモニタにメッセージを送る間隔です。ほとんどのモニタはデフォルトのままで動作します。明るさの変更がときどき反映されない場合は、各メッセージの送信回数を増やすか間隔を長くしてください。明るさを読み取れない場合は、応答待ち時間を長くしてください。";
+"Send each message" = "各メッセージの送信回数";
+"%lld×" = "%lld回";
+"Pause between repeats" = "繰り返しの間隔";
+"%lld ms" = "%lld ms";
+"Reply delay" = "応答待ち時間";
+"Accept replies with a bad checksum" = "チェックサムが正しくない応答も受け入れる";
+"Reset to Defaults" = "デフォルトに戻す";
+
+/* Settings: Advanced */
+"Version" = "バージョン";
+"Safe mode" = "セーフモード";
+"On until Nitsy restarts" = "Nitsyを再起動するまでオン";
+"Hold Shift while Nitsy starts for safe mode: no automatic brightness changes for that session." = "Nitsyの起動中にShiftキーを押したままにするとセーフモードになり、そのセッション中は明るさを自動で変更しません。";
+"Diagnostics" = "診断情報";
+"Copy" = "コピー";
+"Copied" = "コピーしました";
+"Saved display settings" = "保存されたディスプレイ設定";
+"Show in Finder" = "Finderに表示";
+"Powered by %@" = "開発：%@";
+
+/* Updates */
+"Update to Nitsy %@…" = "Nitsy %@ にアップデート…";
+"Check for updates automatically" = "アップデートを自動的に確認";
+"Updates" = "アップデート";
+"Check Now" = "今すぐ確認";

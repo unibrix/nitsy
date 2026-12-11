@@ -1,0 +1,50 @@
+name: Monitor doesn't respond
+description: Nitsy finds no display, or the brightness doesn't change on your monitor.
+labels: [monitor]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First check that DDC/CI is turned on in the monitor's own on-screen menu, and try another port or cable if you use a dock, KVM switch or adapter.
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor
+      description: Brand and exact model, as on its label or in its menu.
+      placeholder: AOC Q24G2
+    validations:
+      required: true
+  - type: input
+    id: connection
+    attributes:
+      label: Connection
+      description: How it is connected to the Mac.
+      placeholder: USB-C to DisplayPort cable through a CalDigit TS4 dock
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS
+      placeholder: MacBook Air M3, macOS 27.2
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Settings › Advanced › Diagnostics › Copy, then paste here.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: probe
+    attributes:
+      label: nitsy-cli probe (optional)
+      description: If you build from source, the output of `swift run nitsy-cli probe`.
+      render: text
+  - type: textarea
+    id: details
+    attributes:
+      label: What happens
+      description: What you tried and what you saw. Does another app (BetterDisplay, MonitorControl, Lunar) control this monitor?

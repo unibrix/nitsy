@@ -1,0 +1,119 @@
+/* Nitsy, Spanish. Keys are the English text. Check with scripts/check-localizations.sh. */
+
+/* Menu */
+"Nitsy" = "Nitsy";
+"Brightness" = "Brillo";
+"Unified moves every display together; Separate gives each its own slider and keys follow the pointer." = "Unificado mueve todas las pantallas a la vez; Separado da a cada una su propio regulador y las teclas siguen al puntero.";
+"Nitsy is turned off for every connected display. Turn them back on in Settings › Displays." = "Nitsy está desactivado para todas las pantallas conectadas. Vuelve a activarlas en Ajustes › Pantallas.";
+"Only Apple displays are connected: %@." = "Solo hay pantallas de Apple conectadas: %@.";
+"the built-in display" = "la pantalla integrada";
+"macOS controls their brightness itself, so Nitsy stays out of the way. Connect an external monitor and Nitsy picks it up." = "macOS controla su brillo por sí mismo, así que Nitsy no interviene. Conecta un monitor externo y Nitsy se encargará de él.";
+"No external display with DDC was found." = "No se ha encontrado ninguna pantalla externa con DDC.";
+"Built-in and Apple displays are not controlled by Nitsy. Check that DDC/CI is on in the monitor's own menu." = "Nitsy no controla las pantallas integradas ni las de Apple. Comprueba que DDC/CI esté activado en el menú del propio monitor.";
+"Rescan" = "Volver a buscar";
+"Settings…" = "Ajustes…";
+"Quit Nitsy" = "Salir de Nitsy";
+"main" = "principal";
+"Reading brightness…" = "Leyendo el brillo…";
+"Not answering over DDC. Check that DDC/CI is on in the monitor's menu." = "No responde por DDC. Comprueba que DDC/CI esté activado en el menú del monitor.";
+"All displays" = "Todas las pantallas";
+"Nitsy brightness" = "Brillo de Nitsy";
+
+/* Messages at the top of the menu */
+"Safe mode: no automatic brightness changes until Nitsy restarts." = "Modo seguro: ningún cambio automático de brillo hasta que Nitsy se reinicie.";
+"%@ is also running and may react to the brightness keys too." = "%@ también está abierto y puede reaccionar igualmente a las teclas de brillo.";
+"Leave the keys to %@" = "Dejar las teclas a %@";
+"%@ is running, so Nitsy leaves the brightness keys to it. Sliders still work." = "%@ está abierto, así que Nitsy le deja las teclas de brillo. Los reguladores siguen funcionando.";
+"Use Nitsy for the keys" = "Usar Nitsy para las teclas";
+"The brightness keys need the Accessibility permission. If System Settings already shows Nitsy as on, remove it there with −, then click Allow… again." = "Las teclas de brillo necesitan el permiso de accesibilidad. Si Ajustes del Sistema ya muestra Nitsy activado, elimínalo allí con − y vuelve a hacer clic en «Permitir…».";
+"Allow…" = "Permitir…";
+
+/* Choices */
+"Unified" = "Unificado";
+"Separate" = "Separado";
+"Display under the pointer" = "Pantalla bajo el puntero";
+"Main display" = "Pantalla principal";
+"macOS banner" = "Banner de macOS";
+"Classic" = "Clásico";
+
+/* Settings: tabs */
+"General" = "General";
+"Appearance" = "Apariencia";
+"Displays" = "Pantallas";
+"Advanced" = "Avanzado";
+"About this setting" = "Acerca de este ajuste";
+
+/* Settings: General */
+"Launch at login" = "Abrir al iniciar sesión";
+"Approve Nitsy in System Settings › General › Login Items." = "Aprueba Nitsy en Ajustes del Sistema › General › Ítems de inicio.";
+"Brightness keys" = "Teclas de brillo";
+"Control external displays" = "Controlar pantallas externas";
+"Accessibility permission" = "Permiso de accesibilidad";
+"macOS asks for this permission before an app may react to the brightness keys. Nitsy uses it for nothing else. If System Settings already shows Nitsy turned on, remove Nitsy there with −, then click Allow… again." = "macOS pide este permiso antes de que una app pueda reaccionar a las teclas de brillo. Nitsy no lo usa para nada más. Si Ajustes del Sistema ya muestra Nitsy activado, elimínalo allí con − y vuelve a hacer clic en «Permitir…».";
+"Use them while %@ is running" = "Usarlas mientras %@ esté abierto";
+"%@ also reacts to the brightness keys, so Nitsy leaves the keys to it. Turn this on to have Nitsy handle them anyway. The menu's sliders work either way." = "%@ también reacciona a las teclas de brillo, así que Nitsy se las deja. Activa esta opción para que Nitsy las gestione igualmente. Los reguladores del menú funcionan en cualquier caso.";
+"Popup" = "Indicador";
+"Style" = "Estilo";
+"Show the percentage" = "Mostrar el porcentaje";
+"Menu" = "Menú";
+"Step size" = "Tamaño del paso";
+"Normal" = "Normal";
+"Fine" = "Preciso";
+"Normal moves in %lld steps, like the Mac's own brightness keys. Fine moves in %lld. Hold Option and Shift while pressing a key for a quarter step." = "Normal divide el rango en %lld pasos, como las teclas de brillo del Mac. Preciso, en %lld. Mantén pulsadas Opción y Mayúsculas al pulsar una tecla para avanzar un cuarto de paso.";
+"Automatic" = "Automático";
+"Several displays" = "Varias pantallas";
+"Unified moves all displays together, starting from the main display's level. Separate gives each display its own level, with its own slider in the menu." = "Unificado mueve todas las pantallas a la vez, partiendo del nivel de la pantalla principal. Separado da a cada pantalla su propio nivel, con su propio regulador en el menú.";
+"Keys adjust" = "Las teclas ajustan";
+"Which display the brightness keys change: the one under the pointer, or always the main display." = "Qué pantalla cambian las teclas de brillo: la que está bajo el puntero o siempre la principal.";
+"Restore brightness after sleep and reconnect" = "Restaurar el brillo tras el reposo y al reconectar";
+"Pause while only Apple displays are connected" = "Pausar si solo hay pantallas de Apple conectadas";
+"The built-in display and Apple monitors already have brightness control in macOS. With this on, Nitsy does nothing while only they are connected, and starts again when another monitor appears." = "La pantalla integrada y los monitores de Apple ya tienen control de brillo en macOS. Con esta opción, Nitsy no hace nada mientras solo estén ellos conectados y vuelve a funcionar en cuanto aparece otro monitor.";
+
+/* Automatic brightness */
+"Adjust brightness automatically" = "Ajustar el brillo automáticamente";
+"While the built-in display or an Apple display is on, your monitors follow its brightness, which macOS adjusts to the light in the room. Otherwise they follow the time of day: dimmer after sunset, brighter after sunrise, for your time zone, without asking for your location. Change a monitor's brightness yourself and Nitsy remembers how bright you like it at that moment. To start over, use Forget in Displays." = "Mientras la pantalla integrada o una pantalla de Apple esté encendida, tus monitores siguen su brillo, que macOS ajusta a la luz de la habitación. Si no, siguen la hora del día: más oscuros tras la puesta de sol y más brillantes tras el amanecer, según tu zona horaria y sin pedir tu ubicación. Cambia tú mismo el brillo de un monitor y Nitsy recordará cuánto brillo te gusta en ese momento. Para empezar de nuevo, usa «Olvidar» en Pantallas.";
+"Following the built-in display." = "Sigue a la pantalla integrada.";
+"Following %@." = "Sigue a %@.";
+"Apple display" = "la pantalla de Apple";
+"Following the time of day." = "Sigue la hora del día.";
+"Paused in safe mode." = "En pausa en modo seguro.";
+"Paused while %@ is running." = "En pausa mientras %@ esté abierto.";
+"Nothing to follow: no built-in display is on, and your time zone has no known location." = "Nada que seguir: no hay ninguna pantalla integrada encendida y tu zona horaria no tiene una ubicación conocida.";
+"Auto" = "Auto";
+"Adjust brightness automatically is on in Settings." = "«Ajustar el brillo automáticamente» está activado en Ajustes.";
+"Learned brightness" = "Brillo aprendido";
+"With Adjust brightness automatically on, Nitsy learns how bright you like this monitor from your own changes: at each brightness of the display it follows, and at each time of day. Forget clears that, and Nitsy starts again from the monitor's current level." = "Con «Ajustar el brillo automáticamente» activado, Nitsy aprende de tus propios cambios cuánto brillo te gusta en este monitor: para cada brillo de la pantalla a la que sigue y a cada hora del día. «Olvidar» lo borra, y Nitsy vuelve a empezar desde el nivel actual del monitor.";
+"Forget" = "Olvidar";
+"Forgotten" = "Olvidado";
+
+/* Settings: Displays */
+"Control brightness" = "Controlar el brillo";
+"Never restore below" = "No restaurar por debajo de";
+"After sleep, unlock or reconnecting, Nitsy sets the monitor back to its last level, unless that level is below this one. Then the monitor keeps the level it came back with, so it never wakes up nearly black. The keys and the slider can still go lower." = "Tras el reposo, el desbloqueo o una reconexión, Nitsy devuelve el monitor a su último nivel, salvo que ese nivel esté por debajo de este. Entonces el monitor conserva el nivel con el que vuelve, para que nunca despierte casi a oscuras. Las teclas y el regulador pueden seguir bajando más.";
+"Timing" = "Temporización";
+"How Nitsy paces its messages to this monitor. The defaults suit most monitors. If brightness changes are sometimes missed, send each message more often or lengthen the pause; if the level cannot be read, raise the reply delay." = "Cómo espacia Nitsy sus mensajes a este monitor. Los valores por omisión sirven para la mayoría de los monitores. Si a veces se pierden cambios de brillo, envía cada mensaje más veces o alarga la pausa; si no se puede leer el nivel, aumenta el retardo de respuesta.";
+"Send each message" = "Enviar cada mensaje";
+"%lld×" = "%lld×";
+"Pause between repeats" = "Pausa entre repeticiones";
+"%lld ms" = "%lld ms";
+"Reply delay" = "Retardo de respuesta";
+"Accept replies with a bad checksum" = "Aceptar respuestas con suma de comprobación errónea";
+"Reset to Defaults" = "Restaurar valores por omisión";
+
+/* Settings: Advanced */
+"Version" = "Versión";
+"Safe mode" = "Modo seguro";
+"On until Nitsy restarts" = "Activado hasta que Nitsy se reinicie";
+"Hold Shift while Nitsy starts for safe mode: no automatic brightness changes for that session." = "Mantén pulsada Mayúsculas al abrir Nitsy para el modo seguro: ningún cambio automático de brillo durante esa sesión.";
+"Diagnostics" = "Diagnóstico";
+"Copy" = "Copiar";
+"Copied" = "Copiado";
+"Saved display settings" = "Ajustes de pantallas guardados";
+"Show in Finder" = "Mostrar en el Finder";
+"Powered by %@" = "Desarrollado por %@";
+
+/* Updates */
+"Update to Nitsy %@…" = "Actualizar a Nitsy %@…";
+"Check for updates automatically" = "Buscar actualizaciones automáticamente";
+"Updates" = "Actualizaciones";
+"Check Now" = "Buscar ahora";

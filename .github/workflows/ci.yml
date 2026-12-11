@@ -1,0 +1,53 @@
+name: CI
+
+# Builds the app, runs the tests and checks the translations on every pull request (main's branch rules require it
+# to pass, so it runs even when a pull request touches no app file) and on pushes to main that touch the app.
+# macOS runners are free for public repositories.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "Sources/**"
+      - "Tests/**"
+      - "Support/**"
+      - "Vendor/**"
+      - "Package.swift"
+      - "Package.resolved"
+      - "scripts/build-app.sh"
+      - "scripts/check-localizations.sh"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Use the newest Xcode on the runner
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test
+
+      - name: App bundle (ad hoc signed)
+        run: scripts/build-app.sh release
+
+      - name: Translations complete
+        run: scripts/check-localizations.sh

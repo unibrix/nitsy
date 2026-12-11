@@ -1,0 +1,119 @@
+/* Nitsy, French. Keys are the English text. Check with scripts/check-localizations.sh. */
+
+/* Menu */
+"Nitsy" = "Nitsy";
+"Brightness" = "Luminosité";
+"Unified moves every display together; Separate gives each its own slider and keys follow the pointer." = "Unifié règle tous les écrans ensemble ; Séparé donne à chacun son propre curseur, et les touches suivent le pointeur.";
+"Nitsy is turned off for every connected display. Turn them back on in Settings › Displays." = "Nitsy est désactivé pour tous les écrans connectés. Réactivez-les dans Réglages › Écrans.";
+"Only Apple displays are connected: %@." = "Seuls des écrans Apple sont connectés : %@.";
+"the built-in display" = "l’écran intégré";
+"macOS controls their brightness itself, so Nitsy stays out of the way. Connect an external monitor and Nitsy picks it up." = "macOS gère lui-même leur luminosité, Nitsy reste donc en retrait. Connectez un moniteur externe et Nitsy le prendra en charge.";
+"No external display with DDC was found." = "Aucun écran externe avec DDC n’a été trouvé.";
+"Built-in and Apple displays are not controlled by Nitsy. Check that DDC/CI is on in the monitor's own menu." = "Nitsy ne contrôle ni les écrans intégrés ni les écrans Apple. Vérifiez que DDC/CI est activé dans le menu du moniteur.";
+"Rescan" = "Rechercher à nouveau";
+"Settings…" = "Réglages…";
+"Quit Nitsy" = "Quitter Nitsy";
+"main" = "principal";
+"Reading brightness…" = "Lecture de la luminosité…";
+"Not answering over DDC. Check that DDC/CI is on in the monitor's menu." = "Ne répond pas via DDC. Vérifiez que DDC/CI est activé dans le menu du moniteur.";
+"All displays" = "Tous les écrans";
+"Nitsy brightness" = "Luminosité Nitsy";
+
+/* Messages at the top of the menu */
+"Safe mode: no automatic brightness changes until Nitsy restarts." = "Mode sans échec : aucun changement automatique de luminosité jusqu’au redémarrage de Nitsy.";
+"%@ is also running and may react to the brightness keys too." = "%@ est aussi ouvert et pourrait également réagir aux touches de luminosité.";
+"Leave the keys to %@" = "Laisser les touches à %@";
+"%@ is running, so Nitsy leaves the brightness keys to it. Sliders still work." = "%@ est ouvert, Nitsy lui laisse donc les touches de luminosité. Les curseurs fonctionnent toujours.";
+"Use Nitsy for the keys" = "Utiliser Nitsy pour les touches";
+"The brightness keys need the Accessibility permission. If System Settings already shows Nitsy as on, remove it there with −, then click Allow… again." = "Les touches de luminosité nécessitent l’autorisation d’accessibilité. Si Réglages Système indique déjà Nitsy comme activé, supprimez-le avec −, puis cliquez de nouveau sur « Autoriser… ».";
+"Allow…" = "Autoriser…";
+
+/* Choices */
+"Unified" = "Unifié";
+"Separate" = "Séparé";
+"Display under the pointer" = "Écran sous le pointeur";
+"Main display" = "Écran principal";
+"macOS banner" = "Bannière macOS";
+"Classic" = "Classique";
+
+/* Settings: tabs */
+"General" = "Général";
+"Appearance" = "Apparence";
+"Displays" = "Écrans";
+"Advanced" = "Avancé";
+"About this setting" = "À propos de ce réglage";
+
+/* Settings: General */
+"Launch at login" = "Ouvrir à la connexion";
+"Approve Nitsy in System Settings › General › Login Items." = "Approuvez Nitsy dans Réglages Système › Général › Ouverture.";
+"Brightness keys" = "Touches de luminosité";
+"Control external displays" = "Contrôler les écrans externes";
+"Accessibility permission" = "Autorisation d’accessibilité";
+"macOS asks for this permission before an app may react to the brightness keys. Nitsy uses it for nothing else. If System Settings already shows Nitsy turned on, remove Nitsy there with −, then click Allow… again." = "macOS demande cette autorisation avant qu’une app puisse réagir aux touches de luminosité. Nitsy ne l’utilise pour rien d’autre. Si Réglages Système indique déjà Nitsy comme activé, supprimez Nitsy avec −, puis cliquez de nouveau sur « Autoriser… ».";
+"Use them while %@ is running" = "Les utiliser quand %@ est ouvert";
+"%@ also reacts to the brightness keys, so Nitsy leaves the keys to it. Turn this on to have Nitsy handle them anyway. The menu's sliders work either way." = "%@ réagit aussi aux touches de luminosité ; Nitsy lui laisse donc les touches. Activez cette option pour que Nitsy les gère quand même. Les curseurs du menu fonctionnent dans tous les cas.";
+"Popup" = "Indicateur";
+"Style" = "Style";
+"Show the percentage" = "Afficher le pourcentage";
+"Menu" = "Menu";
+"Step size" = "Pas";
+"Normal" = "Normal";
+"Fine" = "Précis";
+"Normal moves in %lld steps, like the Mac's own brightness keys. Fine moves in %lld. Hold Option and Shift while pressing a key for a quarter step." = "Normal divise la plage en %lld pas, comme les touches de luminosité du Mac. Précis, en %lld. Maintenez Option et Maj en appuyant sur une touche pour un quart de pas.";
+"Automatic" = "Automatique";
+"Several displays" = "Plusieurs écrans";
+"Unified moves all displays together, starting from the main display's level. Separate gives each display its own level, with its own slider in the menu." = "Unifié règle tous les écrans ensemble, à partir du niveau de l’écran principal. Séparé donne à chaque écran son propre niveau, avec son propre curseur dans le menu.";
+"Keys adjust" = "Les touches règlent";
+"Which display the brightness keys change: the one under the pointer, or always the main display." = "L’écran que règlent les touches de luminosité : celui sous le pointeur, ou toujours l’écran principal.";
+"Restore brightness after sleep and reconnect" = "Rétablir la luminosité après la veille et la reconnexion";
+"Pause while only Apple displays are connected" = "Suspendre si seuls des écrans Apple sont connectés";
+"The built-in display and Apple monitors already have brightness control in macOS. With this on, Nitsy does nothing while only they are connected, and starts again when another monitor appears." = "L’écran intégré et les moniteurs Apple disposent déjà d’un réglage de luminosité dans macOS. Avec cette option, Nitsy ne fait rien tant que seuls ces écrans sont connectés, et reprend dès qu’un autre moniteur apparaît.";
+
+/* Automatic brightness */
+"Adjust brightness automatically" = "Régler la luminosité automatiquement";
+"While the built-in display or an Apple display is on, your monitors follow its brightness, which macOS adjusts to the light in the room. Otherwise they follow the time of day: dimmer after sunset, brighter after sunrise, for your time zone, without asking for your location. Change a monitor's brightness yourself and Nitsy remembers how bright you like it at that moment. To start over, use Forget in Displays." = "Tant que l’écran intégré ou un écran Apple est allumé, vos moniteurs suivent sa luminosité, que macOS adapte à la lumière ambiante. Sinon, ils suivent l’heure de la journée : plus sombres après le coucher du soleil, plus lumineux après son lever, selon votre fuseau horaire et sans demander votre position. Réglez vous-même la luminosité d’un moniteur et Nitsy retiendra le niveau que vous aimez à ce moment-là. Pour repartir de zéro, utilisez « Oublier » dans Écrans.";
+"Following the built-in display." = "Suit l’écran intégré.";
+"Following %@." = "Suit %@.";
+"Apple display" = "l’écran Apple";
+"Following the time of day." = "Suit l’heure de la journée.";
+"Paused in safe mode." = "En pause en mode sans échec.";
+"Paused while %@ is running." = "En pause tant que %@ est ouvert.";
+"Nothing to follow: no built-in display is on, and your time zone has no known location." = "Rien à suivre : aucun écran intégré n’est allumé et votre fuseau horaire n’a pas de position connue.";
+"Auto" = "Auto";
+"Adjust brightness automatically is on in Settings." = "« Régler la luminosité automatiquement » est activé dans les Réglages.";
+"Learned brightness" = "Luminosité apprise";
+"With Adjust brightness automatically on, Nitsy learns how bright you like this monitor from your own changes: at each brightness of the display it follows, and at each time of day. Forget clears that, and Nitsy starts again from the monitor's current level." = "Quand « Régler la luminosité automatiquement » est activé, Nitsy apprend de vos propres réglages la luminosité que vous aimez pour ce moniteur : pour chaque luminosité de l’écran qu’il suit et à chaque moment de la journée. « Oublier » efface cet apprentissage, et Nitsy repart du niveau actuel du moniteur.";
+"Forget" = "Oublier";
+"Forgotten" = "Oublié";
+
+/* Settings: Displays */
+"Control brightness" = "Contrôler la luminosité";
+"Never restore below" = "Ne jamais rétablir sous";
+"After sleep, unlock or reconnecting, Nitsy sets the monitor back to its last level, unless that level is below this one. Then the monitor keeps the level it came back with, so it never wakes up nearly black. The keys and the slider can still go lower." = "Après la veille, le déverrouillage ou une reconnexion, Nitsy remet le moniteur à son dernier niveau, sauf si ce niveau est inférieur à celui-ci. Le moniteur garde alors le niveau avec lequel il revient, et ne se réveille donc jamais presque noir. Les touches et le curseur peuvent toujours descendre plus bas.";
+"Timing" = "Cadence";
+"How Nitsy paces its messages to this monitor. The defaults suit most monitors. If brightness changes are sometimes missed, send each message more often or lengthen the pause; if the level cannot be read, raise the reply delay." = "La façon dont Nitsy espace ses messages vers ce moniteur. Les valeurs par défaut conviennent à la plupart des moniteurs. Si des changements de luminosité sont parfois perdus, envoyez chaque message plus souvent ou allongez la pause ; si le niveau ne peut pas être lu, augmentez le délai de réponse.";
+"Send each message" = "Envoyer chaque message";
+"%lld×" = "%lld×";
+"Pause between repeats" = "Pause entre les répétitions";
+"%lld ms" = "%lld ms";
+"Reply delay" = "Délai de réponse";
+"Accept replies with a bad checksum" = "Accepter les réponses avec une somme de contrôle erronée";
+"Reset to Defaults" = "Rétablir les valeurs par défaut";
+
+/* Settings: Advanced */
+"Version" = "Version";
+"Safe mode" = "Mode sans échec";
+"On until Nitsy restarts" = "Activé jusqu’au redémarrage de Nitsy";
+"Hold Shift while Nitsy starts for safe mode: no automatic brightness changes for that session." = "Maintenez Maj au démarrage de Nitsy pour le mode sans échec : aucun changement automatique de luminosité pendant cette session.";
+"Diagnostics" = "Diagnostic";
+"Copy" = "Copier";
+"Copied" = "Copié";
+"Saved display settings" = "Réglages des écrans enregistrés";
+"Show in Finder" = "Afficher dans le Finder";
+"Powered by %@" = "Propulsé par %@";
+
+/* Updates */
+"Update to Nitsy %@…" = "Mettre à jour vers Nitsy %@…";
+"Check for updates automatically" = "Rechercher automatiquement les mises à jour";
+"Updates" = "Mises à jour";
+"Check Now" = "Rechercher maintenant";

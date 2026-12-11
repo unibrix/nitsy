@@ -1,0 +1,26 @@
+name: Bug
+description: Something in Nitsy doesn't work as it should.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: setup
+    attributes:
+      label: Nitsy version, Mac and macOS
+      placeholder: Nitsy 0.1.0, MacBook Pro M4, macOS 27.2
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Settings › Advanced › Diagnostics › Copy, then paste here.
+      render: text
