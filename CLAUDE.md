@@ -31,3 +31,4 @@ service, push to GitHub and update the Homebrew tap. Only run them when asked. S
   `TODO.md`, git-ignored on purpose.
 - `website/appcast.xml` is the update feed every installed copy reads. Only `scripts/release.sh` edits it.
 - `Vendor/SystemBannerUI.framework` holds hand-written stubs, not Apple code; see `Vendor/README.md`.
+- DMG packaging lives in `packaging/dmg/`. Read `packaging/dmg/AGENTS.md` before changing or running it.

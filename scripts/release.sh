@@ -44,6 +44,10 @@ xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1 ||
 [ -x "$SPARKLE_BIN/sign_update" ] || swift package resolve
 "$SPARKLE_BIN/generate_keys" -p >/dev/null 2>&1 || fail "no Sparkle signing key in the keychain (RELEASING.md)"
 [ "$("$SPARKLE_BIN/generate_keys" -p)" = "$(plist SUPublicEDKey)" ] || fail "the keychain's Sparkle key does not match SUPublicEDKey"
+command -v dmgbuild >/dev/null 2>&1 || command -v uvx >/dev/null 2>&1 || command -v pipx >/dev/null 2>&1 ||
+  fail "dmgbuild not found: brew install uv (packaging/dmg/README.md)"
+# The DMG's volume is named "Nitsy <version>" (VOLUME_NAME in packaging/dmg/dmg.conf); a mounted one blocks the build.
+[ ! -e "/Volumes/Nitsy $VERSION" ] || fail "a volume named 'Nitsy $VERSION' is mounted; eject it first"
 export NITSY_SIGN_IDENTITY="$IDENTITY" NITSY_TEAM_ID="$TEAM_ID"
 
 echo "== Nitsy $VERSION ($BUILD) from $(git rev-parse --short HEAD)"

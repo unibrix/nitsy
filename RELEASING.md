@@ -48,6 +48,9 @@ Never remove an entry from the feed or a DMG from a published release: installed
    README and an empty `Casks/` folder (see `packaging/homebrew/README.md`).
 5. **Website.** GitHub Pages for this repository with Source "GitHub Actions" and the custom domain nitsy.app, so
    the feed is live before the first release.
+6. **DMG tool.** `brew install uv` (or pipx): `scripts/make-dmg.sh` runs
+   [dmgbuild](https://github.com/dmgbuild/dmgbuild) through it to lay out the DMG's window. The window's look is in
+   `packaging/dmg/dmg.conf`; see `packaging/dmg/README.md`.
 
 ## Testing the update path
 
