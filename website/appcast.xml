@@ -8,5 +8,17 @@
     <description>Updates for Nitsy, brightness control for external monitors on Apple Silicon Macs.</description>
     <language>en</language>
     <!-- Releases, newest first. scripts/release.sh adds each one below this line. -->
+    <item>
+      <title>Nitsy 0.1.0</title>
+      <pubDate>Fri, 11 Dec 2026 18:57:52 +0000</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<p>The first public release.</p>
+<ul><li>The brightness keys and a menu bar slider change your monitor's real backlight over DDC/CI, with macOS's own brightness popup. The popup can show the level as a percentage.</li><li>One monitor, or several: <strong>Unified</strong> moves them all together, <strong>Separate</strong> gives each its own slider and the keys follow the pointer.</li><li>Puts each monitor's brightness back after sleep, unlock and dock reconnects, never below a floor you set.</li><li>Optional automatic brightness: monitors follow the built-in or an Apple display, or the time of day.</li><li>Leaves the built-in panel and Apple displays to macOS.</li><li>Hold Shift while Nitsy starts for safe mode, which skips every automatic change for that session.</li><li>Checks for updates, if you allow it, and installs them in place.</li><li>In English, Ukrainian, Polish, French, Spanish, German, Japanese and Simplified Chinese.</li></ul>
+      ]]></description>
+      <enclosure url="https://github.com/unibrix/nitsy/releases/download/v0.1.0/Nitsy.dmg" length="3471991" type="application/octet-stream" sparkle:edSignature="1pjds6Cj/JqCyeqmgPJavrbyRwi4WplXPcRdsgW0sBkOYtj9ion8N7gJUgLv76EK7AzEE/YkSjXcxRjPWbZxDA=="/>
+    </item>
   </channel>
 </rss>
