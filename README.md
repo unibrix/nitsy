@@ -1,5 +1,10 @@
 # Nitsy
 
+[![CI](https://github.com/unibrix/nitsy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/unibrix/nitsy/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/unibrix/nitsy?label=release)](https://github.com/unibrix/nitsy/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/unibrix/nitsy)](LICENSE)
+![macOS 13 or later, Apple Silicon](https://img.shields.io/badge/macOS-13%2B%20%C2%B7%20Apple%20Silicon-black?logo=apple)
+
 Free, open-source brightness control for external monitors on Apple Silicon Macs. The keyboard's brightness keys
 and a menu bar slider change the monitor's real backlight over DDC/CI, with macOS's own brightness popup, and
 Nitsy puts the level back after sleep, unlock and dock reconnects. Built for a MacBook running closed in a dock.

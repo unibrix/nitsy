@@ -1,0 +1,15 @@
+# Dependabot opens a pull request when a dependency has a newer version: Sparkle (the only package) and the actions
+# the workflows use. Weekly, so updates arrive in one batch.
+version: 2
+updates:
+  - package-ecosystem: swift
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
