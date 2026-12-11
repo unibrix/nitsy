@@ -14,8 +14,10 @@ on the maintainer's Mac, so the signing certificate and keys never leave it.
    `dist/0.2.0/`; nothing is published yet.
 5. Open `dist/0.2.0/Nitsy.dmg`, install it over your copy and try it.
 6. `scripts/publish.sh` tags the commit and pushes the tag, creates the GitHub release with the DMG and the debug
-   symbols, opens a pull request with the feed that merges itself once its checks pass (GitHub Pages then deploys it
-   within a minute or two), and pushes the cask to the tap. Afterwards `git pull` brings the feed commit to `main`.
+   symbols and pushes the cask to the tap. Then it opens a pull request with the feed, waits for its checks (a macOS
+   runner can take 20 minutes to start) and merges it; GitHub Pages deploys the feed within a minute or two. If a
+   check fails, everything else is already published, and the script prints the command that merges the feed once
+   the check has been re-run.
 
 To drop a release built with `release.sh` but not published: `git checkout website/appcast.xml && rm -rf dist/0.2.0`.
 
