@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // `--safe-mode` carries it across Nitsy's own restart.
         let safeMode = NSEvent.modifierFlags.contains(.shift) || CommandLine.arguments.contains("--safe-mode")
         MainActor.assumeIsolated {
+            MenuBarIcon.shared.start()
             AppState.shared.start(safeMode: safeMode)
             Updater.shared.start()
         }

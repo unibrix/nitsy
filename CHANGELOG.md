@@ -3,6 +3,12 @@
 Each release's section is its release notes: scripts/release.sh copies it into the GitHub release and the in-app
 update window. Newest first.
 
+## 0.1.1
+
+- The menu and the brightness popup open under Nitsy's icon again with a second display that has its own menu bar.
+  macOS 27 can lose track of where the icon is after you click on the other display, and opened both at the top
+  right of the screen.
+
 ## 0.1.0
 
 The first public release.
