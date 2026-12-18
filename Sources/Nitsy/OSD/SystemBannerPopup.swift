@@ -215,25 +215,18 @@ final class SystemBannerPopup: BrightnessPopup, SystemBannerPresentationHost {
 
     /// Where Nitsy's menu bar icon is on `screen`, if it is showing there. macOS 27 draws every menu bar icon into one
     /// Window Server strip, so the system window list has no window for it, but AppKit keeps the status item's own
-    /// window in this process, with its real on-screen frame. A menu bar manager hides an item by pushing it off
-    /// screen, which the containment check rejects.
+    /// window in this process. Its frame is not always right, so `MenuBarIcon` checks it and remembers the last good
+    /// one. A menu bar manager hides an item by pushing it off screen, which gives `nil`.
     static func menuBarIconFrame(on screen: NSScreen) -> NSRect? {
-        for window in NSApp.windows where window.className.contains("NSStatusBarWindow") {
-            let frame = window.frame
-            guard frame.width > 0, frame.height > 0, screen.frame.contains(NSPoint(x: frame.midX, y: frame.midY)) else {
-                continue
-            }
-            return frame
-        }
-        return nil
+        MenuBarIcon.shared.frame(on: screen)
     }
 
     /// Where the banner appears, for the diagnostics.
     static var anchorDescription: String {
         guard let screen = NSScreen.main, let icon = menuBarIconFrame(on: screen) else {
-            return "menu bar icon not on the main screen; the banner falls back to the top right"
+            return "menu bar icon's place on the main screen not known; the banner falls back to the top right. \(MenuBarIcon.shared.summary)"
         }
-        return "menu bar icon at x \(Int(icon.minX))–\(Int(icon.maxX)); the banner centers under it"
+        return "menu bar icon at x \(Int(icon.minX))–\(Int(icon.maxX)); the banner centers under it. \(MenuBarIcon.shared.summary)"
     }
 }
 

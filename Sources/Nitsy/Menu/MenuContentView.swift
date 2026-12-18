@@ -88,6 +88,7 @@ struct MenuContentView: View {
         }
         .padding(16)
         .frame(width: 320)
+        .background(MenuWindowAdopter())
     }
 }
 
