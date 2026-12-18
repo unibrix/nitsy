@@ -9,6 +9,17 @@
     <language>en</language>
     <!-- Releases, newest first. scripts/release.sh adds each one below this line. -->
     <item>
+      <title>Nitsy 0.1.1</title>
+      <pubDate>Fri, 18 Dec 2026 16:10:08 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul><li>The menu and the brightness popup open under Nitsy's icon again with a second display that has its own menu bar. macOS 27 can lose track of where the icon is after you click on the other display, and opened both at the top right of the screen.</li></ul>
+      ]]></description>
+      <enclosure url="https://github.com/unibrix/nitsy/releases/download/v0.1.1/Nitsy.dmg" length="3495031" type="application/octet-stream" sparkle:edSignature="0st+uA4cP4h+TJLpy1OY39FktabGy3HMW5s/CqArsVzsOEShZ1KB3VYbRo33yJebuKpqrlqkLIjyfLNcEWwBBw=="/>
+    </item>
+    <item>
       <title>Nitsy 0.1.0</title>
       <pubDate>Fri, 11 Dec 2026 18:57:52 +0000</pubDate>
       <sparkle:version>1</sparkle:version>
