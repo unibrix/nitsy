@@ -28,6 +28,7 @@ final class AppState: ObservableObject {
     private let keys: BrightnessKeys
     private let restore: RestoreCoordinator
     private let auto: AutoBrightnessController
+    private let openDisplay = OpenDisplayClient()
     private let popups = BrightnessPopups()
     private var started = false
     /// Slider and key changes win over state updates arriving from in-flight writes for a moment.
@@ -98,6 +99,7 @@ final class AppState: ObservableObject {
         controller.delegate = self
         restore.delegate = self
         auto.delegate = self
+        openDisplay.delegate = self
         popups.style = preferences.popupStyle
         popups.showsPercent = preferences.popupShowsPercent
         popups.onSlide = { [weak self] displayID, level in self?.slide(displayID, to: level) }
@@ -107,11 +109,13 @@ final class AppState: ObservableObject {
         auto.enabled = preferences.autoBrightness
         observePreferences()
         controller.rescan(reason: "launch")
+        openDisplay.start()
     }
 
     func shutdown() {
         keys.stop()
         restore.stop()
+        openDisplay.stop()
         store.flush()
         DiagnosticsLog.shared.add("Nitsy quitting")
     }
@@ -173,13 +177,21 @@ final class AppState: ObservableObject {
     func setPercent(_ fraction: Double, for key: String) {
         guard let level = write(fraction, for: key), let model = displays.first(where: { $0.key == key }) else { return }
         lastUserChanges[key] = Date()
-        auto.learn(level, for: model)
+        // An iPad has its own light sensor; automatic brightness is for the monitors.
+        if model.isDDC { auto.learn(level, for: model) }
     }
 
     /// Sends a level to a display and remembers it; returns the level written, nil for an unknown display.
     private func write(_ fraction: Double, for key: String) -> Double? {
-        guard let entry = controller.entries[key], let index = displays.firstIndex(where: { $0.key == key }) else { return nil }
+        guard let index = displays.firstIndex(where: { $0.key == key }) else { return nil }
         let clamped = Brightness.clamp(fraction)
+        if case .openDisplay(let deviceID) = displays[index].kind {
+            // OpenDisplay keeps the level for the device itself and sends it again on every connect: nothing to save.
+            guard openDisplay.set(deviceID, level: clamped) else { return nil }
+            displays[index].percent = clamped
+            return clamped
+        }
+        guard let entry = controller.entries[key] else { return nil }
         let maximum = displays[index].maximum
         displays[index].percent = clamped
         entry.display.setValue(Brightness.raw(clamped, maximum: maximum))
@@ -200,17 +212,21 @@ final class AppState: ObservableObject {
         for display in activeDisplays { setPercent(fraction, for: display.key) }
     }
 
-    /// One key step on each display the press drives, shown in the popup. In Unified mode every display moves to the
-    /// same stepped level, starting from the unified (main) value.
+    /// One key step on each display the press drives, shown in one popup. In Unified mode every display moves to the
+    /// same stepped level, starting from the unified (main) value, and the popup shows it on the main display when
+    /// that is one of them: there is one popup, and shown per display it would end on whichever came last.
     private func handle(_ press: BrightnessKeyPress) {
         let targets = press.targets.compactMap { id in displays.first { $0.displayID == id && $0.enabled } }
         let unifiedStart = effectiveMode == .unified ? unifiedPercent ?? 0.5 : nil
+        var levels: [CGDirectDisplayID: Double] = [:]
         for model in targets {
             let next = Brightness.step(from: unifiedStart ?? model.percent ?? 0.5, up: press.up,
                                        steps: preferences.stepCount, fine: press.fine)
             setPercent(next, for: model.key)
-            popups.show(next, on: model.displayID, fine: press.fine)
+            levels[model.displayID] = next
         }
+        guard let shown = targets.first(where: \.isMain) ?? targets.first, let level = levels[shown.displayID] else { return }
+        popups.show(level, on: shown.displayID, fine: press.fine)
     }
 
     // MARK: - Per-display settings
@@ -275,6 +291,22 @@ final class AppState: ObservableObject {
             ))
         }
 
+        // The devices OpenDisplay can set the backlight of, after the monitors. One with an older app is not listed:
+        // Nitsy could do nothing with a key over it.
+        for device in openDisplay.devices.sorted(by: { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }) {
+            guard let level = device.brightness else { continue }
+            let key = DisplayModel.openDisplayKey(device.id)
+            let recentlyChanged = lastUserChanges[key].map { now.timeIntervalSince($0) < 1.5 } ?? false
+            let shown = displays.first(where: { $0.key == key })?.percent
+            let displayID = device.displayID ?? kCGNullDirectDisplay
+            models.append(DisplayModel(
+                key: key, name: device.name, displayID: displayID,
+                isMain: displayID != kCGNullDirectDisplay && CGDisplayIsMain(displayID) != 0,
+                percent: recentlyChanged ? shown ?? level : level, maximum: 100, status: .ok,
+                enabled: store.record(for: key)?.enabled ?? true, kind: .openDisplay(deviceID: device.id)
+            ))
+        }
+
         let online = controller.lastResult?.displays ?? []
         let apple = online.filter(\.display.isApple)
         let names = apple.map { $0.display.isBuiltin ? String(localized: "the built-in display") : $0.name }
@@ -289,7 +321,8 @@ final class AppState: ObservableObject {
     }
 
     private func routeKeys() {
-        keys.route(mode: effectiveMode, rule: preferences.keyTargetRule, ddcDisplays: Set(activeDisplays.map(\.displayID)))
+        let driven = activeDisplays.map(\.displayID).filter { $0 != kCGNullDirectDisplay }
+        keys.route(mode: effectiveMode, rule: preferences.keyTargetRule, ddcDisplays: Set(driven))
     }
 
     #if DEBUG
@@ -320,6 +353,7 @@ final class AppState: ObservableObject {
         lines += auto.diagnosticLines
         lines += popups.diagnosticLines
         lines += controller.diagnosticLines
+        lines += openDisplay.diagnosticLines
         lines += Updater.shared.diagnosticLines
         lines.append("store: \(store.fileURL?.path ?? "in memory")")
         lines.append("")
@@ -333,6 +367,10 @@ final class AppState: ObservableObject {
 extension AppState: DisplayControllerDelegate {
     func displaysDidChange() { rebuildModels() }
     func displayDidAppear(_ key: String) { restore.displayDidAppear(key) }
+}
+
+extension AppState: OpenDisplayClientDelegate {
+    func openDisplayDevicesDidChange() { rebuildModels() }
 }
 
 extension AppState: RestoreCoordinatorDelegate {

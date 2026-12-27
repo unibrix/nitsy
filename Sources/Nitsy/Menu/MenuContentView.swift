@@ -151,7 +151,7 @@ private struct DisplayRow: View {
                     Text("main").font(.caption2).foregroundStyle(.secondary)
                 }
                 Spacer()
-                if state.autoIsFollowing && model.enabled { AutoBadge() }
+                if state.autoIsFollowing && model.enabled && model.isDDC { AutoBadge() }
                 if preferences.menuShowsPercent {
                     Text(Brightness.localizedPercent(model.percent)).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
                 }

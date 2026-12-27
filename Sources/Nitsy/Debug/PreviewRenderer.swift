@@ -16,8 +16,14 @@ enum PreviewRenderer {
         let reading = DisplayModel(key: "LG-5B7F-0000", name: "LG HDR 4K", displayID: 7, isMain: false, percent: nil,
                                    maximum: 100, status: .reading, enabled: true)
 
+        let iPad = DisplayModel(key: DisplayModel.openDisplayKey("SAMPLE-1"), name: "iPad", displayID: 8, isMain: false,
+                                percent: 0.4, maximum: 100, status: .ok, enabled: true, kind: .openDisplay(deviceID: "SAMPLE-1"))
+        let iPadMini = DisplayModel(key: DisplayModel.openDisplayKey("SAMPLE-2"), name: "iPad mini", displayID: 9, isMain: false,
+                                    percent: 0.7, maximum: 100, status: .ok, enabled: true, kind: .openDisplay(deviceID: "SAMPLE-2"))
+
         let cases: [(String, AppState)] = [
             ("menu-single", .preview(displays: [aoc], mode: .separate)),
+            ("menu-ipads", .preview(displays: [aoc, iPad, iPadMini], mode: .separate, auto: .followingSun)),
             ("menu-separate", .preview(displays: [aoc, dell, reading], mode: .separate)),
             ("menu-unified", .preview(displays: [aoc, dell], mode: .unified)),
             ("menu-empty", .preview(displays: [], mode: .separate)),
