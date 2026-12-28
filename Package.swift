@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         // In-app updates. Pinned exactly: scripts/build-app.sh embeds and signs this framework in Nitsy.app.
-        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.0"),
     ],
     targets: [
         // Talks to monitors: discovery, MCCS frames, I2C transport, paced per-display control. No AppKit.
