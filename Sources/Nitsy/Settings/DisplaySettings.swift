@@ -17,7 +17,8 @@ struct DisplaySettings: View {
                         get: { model.enabled },
                         set: { state.setEnabled($0, for: model.key) }
                     ))
-                    Group {
+                    // The rest is about DDC: an iPad's level is kept by OpenDisplay.
+                    if model.isDDC { Group {
                         LabeledContent {
                             HStack {
                                 Slider(value: Binding(get: { state.floor(for: model.key) },
@@ -39,7 +40,7 @@ struct DisplaySettings: View {
                             SettingLabel("Timing", info: "How Nitsy paces its messages to this monitor. The defaults suit most monitors. If brightness changes are sometimes missed, send each message more often or lengthen the pause; if the level cannot be read, raise the reply delay.")
                         }
                     }
-                    .disabled(!model.enabled)
+                    .disabled(!model.enabled) }
                 }
             }
         }

@@ -148,7 +148,7 @@ final class AutoBrightnessController {
         }
         guard paused == nil, let source else { return }
         let now = Date()
-        for model in delegate?.activeDisplays ?? [] where model.enabled {
+        for model in delegate?.activeDisplays ?? [] where model.enabled && model.isDDC {
             guard let current = model.percent else { continue }
             if let changed = delegate?.lastUserChange(for: model.key), now.timeIntervalSince(changed) < Self.userGrace { continue }
             let target = curve(for: model, source: source, current: current).level(at: source.weight)
@@ -226,7 +226,7 @@ final class AutoBrightnessController {
         if case .sun(_, let elevation)? = source { line += String(format: ", sun %.1f°", elevation) }
         if let located { line += ", zone \(located.zone)" }
         var lines = [line]
-        for model in delegate?.activeDisplays ?? [] {
+        for model in delegate?.activeDisplays ?? [] where model.isDDC {
             let record = store.record(for: model.key)
             func text(_ curve: AutoBrightness.Curve?) -> String {
                 guard let curve else { return "-" }
